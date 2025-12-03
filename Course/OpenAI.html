@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Open AI - Guru Software Solution</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* ============================================================
+   GLOBAL VARIABLES (Updated Colors)
+============================================================ */
+        :root {
+            --brand-red: #ee0808;
+            --brand-color: #0be4ae;
+            --primary-red: #f3550c;
+            --brand-text: #114ea3;
+            --brand-white: #ffffff;
+            --brand-light-gray: #f8fafc;
+        }
+
+        /* ============================================================
+   BASE GLOBAL STYLES
+============================================================ */
+        body {
+            background: #f8fafc;
+            color: var(--font-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ============================================================
+   HERO BANNER (Responsive)
+============================================================ */
+        .hero-banner {
+            background-image: url('../Images/openai.webp');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            height: 400px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        /* Dark overlay */
+        .hero-banner::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.45);
+            /* Fixed missing overlay color */
+            z-index: 1;
+        }
+
+        /* ============================================================
+   UTILITY CLASSES
+============================================================ */
+        .bg-primary-red {
+            background-color: var(--primary-red);
+        }
+
+        .text-primary-red {
+            color: var(--primary-red);
+        }
+
+        .border-primary-red {
+            border-color: var(--primary-red);
+        }
+
+        /* ============================================================
+   SECTION TITLES
+============================================================ */
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: var(--font-color);
+        }
+
+        /* ============================================================
+   CLIENT COUNTER BOX
+============================================================ */
+        .client-counter-box {
+            background-color: var(--primary-red);
+            padding: 1.5rem 2rem;
+            border-radius: 0.5rem;
+            text-align: center;
+            z-index: 20;
+        }
+
+        /* ============================================================
+   INTERACTIVE CARDS
+============================================================ */
+        .interactive-card {
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid transparent;
+            border-radius: 0.75rem;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .interactive-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.10);
+            border-color: rgba(112, 233, 81, 0.4);
+        }
+
+        /* Active state for process cards */
+        .process-card.active {
+            background-color: var(--primary-red);
+            color: var(--white);
+            transform: none !important;
+            border-color: var(--primary-red);
+            box-shadow: 0 10px 15px rgba(112, 233, 81, 0.4);
+        }
+
+        .process-card.active i {
+            color: var(--white) !important;
+        }
+
+        .process-card:not(.active) i {
+            color: var(--primary-red);
+        }
+
+        /* ============================================================
+   SECONDARY CTA SECTION
+============================================================ */
+        .secondary-cta-section {
+            position: relative;
+            padding: 80px 0;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .secondary-cta-section .background-image {
+            position: absolute;
+            inset: 0;
+            object-fit: cover;
+            z-index: 0;
+        }
+
+        .secondary-cta-section .secondary-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.55);
+            /* Added missing overlay */
+            z-index: 1;
+        }
+
+        .secondary-cta-section .secondary-cta-content {
+            position: relative;
+            z-index: 2;
+            color: white;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* Responsive heading */
+        .secondary-cta-section .secondary-cta-heading {
+            font-size: 2.3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        @media (min-width: 768px) {
+            .secondary-cta-section .secondary-cta-heading {
+                font-size: 3rem;
+            }
+        }
+
+        /* ============================================================
+   CTA BUTTON (Fixed)
+============================================================ */
+        .secondary-cta-section .btn-secondary-cta {
+            display: inline-block;
+            background-color: var(--white);
+
+            /* FIXED: replaced incorrect variable */
+            color: var(--primary-red);
+
+            padding: 0.75rem 2rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            margin-top: 1.5rem;
+            text-decoration: none;
+
+            transition: background-color 0.3s, transform 0.3s;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-secondary-cta:hover {
+            background-color: #f3f4f6;
+            transform: translateY(-2px);
+        }
+
+        /* ============================================================
+   MOBILE RESPONSIVENESS (MAX WIDTH 480PX)
+============================================================ */
+        @media (max-width: 480px) {
+
+            .hero-banner {
+                height: 260px;
+                /* Smaller mobile height */
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .btn-secondary-cta {
+                padding: 0.6rem 1.4rem;
+                font-size: 0.9rem;
+                border-radius: 0.45rem;
+                margin-top: 1rem;
+            }
+
+            .btn-secondary-cta:hover {
+                transform: translateY(-1px);
+            }
+        }
+    </style>
+</head>
+
+<body class="font-sans text-gray-700 bg-white">
+
+    <div class="hero-banner">
+        <h1 style="color: aqua;" class="relative text-5xl md:text-6xl font-extrabold text-white tracking-widest z-10">
+            OpenAI Development</h1>
+    </div>
+
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4 md:flex items-center">
+
+            <div class="md:w-1/2 mb-12 md:mb-0 relative md:pr-12">
+                <div class="w-full h-96 bg-gray-100 rounded-lg overflow-hidden shadow-xl"
+                    style="background-image: url('../Images/AI.jpg'); background-size: cover; background-position: center;">
+
+                </div>
+
+                <div class="client-counter-box absolute top-4 right-0 transform translate-x-1/4 -translate-y-1/4">
+                    <div class="text-5xl font-bold text-white" id="client-count">0+</div>
+                    <div  class="text-sm font-light text-white whitespace-nowrap"><b>Worldwide Clients</b></div>
+                </div>
+
+                <div
+                    class="absolute left-0 bottom-0 transform translate-y-1/4 w-32 h-32 bg-white p-4 rounded-xl shadow-lg border border-gray-100 flex items-center justify-center">
+                    <img src="../Images/download.png" alt="Android Logo"
+                        class="w-full h-full object-contain rounded-xl">
+                </div>
+                <div
+                    class="absolute right-12 bottom-0 transform translate-y-1/4 w-32 h-32 bg-white p-4 rounded-xl shadow-lg border border-gray-100 flex items-center justify-center">
+                    <img src="../Images/chat AI.jpeg" alt="App Mockups" class="w-full h-full object-cover rounded-xl">
+                </div>
+            </div>
+
+            <div class="lg:w-1/2 lg:pl-16">
+                <p class="text-lg font-semibold mb-2" style="color: var(--brand-red);">About</p>
+                <h2 class="text-2xl font-semibold mb-4 text-gray-800"> OpenAI Developer</h2>
+                <h2 class="section-title mb-6">Transforming Businesses with AI-Powered Innovation.</h2>
+                <p class="mb-4 text-gray-600">OpenAI isn’t just about artificial intelligence — it’s about redefining
+                    the way businesses operate. At <strong class="text-red-700" style="color: var(--brand-red);">Guru
+                        Software Solution</strong>, we leverage OpenAI’s cutting-edge models to create intelligent,
+                    conversational, and automation-driven solutions that enhance customer experiences, streamline
+                    workflows, and unlock new business opportunities.</p>
+                <p class="mb-4 text-gray-600">From chatbots and virtual assistants to content generation, data analysis,
+                    and custom AI integrations, our team of expert AI developers empowers businesses to harness the full
+                    potential of OpenAI technology. We deliver solutions that are not only innovative but also scalable,
+                    secure, and tailored to meet your unique business needs.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 bg-light-bg">
+        <div class="container mx-auto px-4 md:flex items-start">
+            <div class="md:w-1/2 mb-12 md:mb-0 overflow-hidden rounded-xl shadow-2xl">
+                <img src="../Images/Team satff.jpg" alt="Team collaborating on app development"
+                    class="w-full h-auto object-cover">
+
+            </div>
+
+            <div class="md:w-1/2 md:pl-12 bg-white p-8 rounded-xl shadow-xl">
+                <h3 class="text-3xl font-bold text-gray-800 mb-6">Key Capabilities</h3>
+                <ul class="space-y-4 text-lg">
+                    <li>
+                        <strong class="text-primary-red">Custom App Solutions</strong> – Tailor-made applications built
+                        to match your business model, workflow, and long-term objectives.
+                    </li>
+                    <li>
+                        <strong class="text-primary-red">Seamless User Experience</strong> – Engaging and intuitive
+                        UI/UX that enhances user retention and increases customer satisfaction.
+                    </li>
+                    <li>
+                        <strong class="text-primary-red">Enterprise-Grade Applications</strong> – Scalable, secure, and
+                        high-performance applications designed for businesses of all sizes.
+                    </li>
+                    <li>
+                        <strong class="text-primary-red">E-Commerce Enablement</strong> – Robust mobile commerce
+                        platforms with secure payments, real-time inventory, and conversion-focused features.
+                    </li>
+                    <li>
+                        <strong class="text-primary-red">AI & OpenAI Integration</strong> – Smart automation, AI
+                        chatbots, predictive analytics, and personalized user experiences powered by OpenAI
+                        technologies.
+                    </li>
+                    <li>
+                        <strong class="text-primary-red">Ongoing Optimization</strong> – Continuous updates, monitoring,
+                        and improvements to ensure long-term success and top-tier performance.
+                    </li>
+
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="section-title mb-12">How We Work</h2>
+            <div id="process-cards" class="grid grid-cols-1 md:grid-cols-4 gap-8">
+
+                <div class="p-6 rounded-xl shadow-lg border border-gray-200 bg-white interactive-card process-card active"
+                    data-index="0">
+                    <i class="fas fa-file-alt text-4xl mb-4"></i>
+                    <h4 class="text-xl font-semibold mb-3">Consultation & Use-Case Mapping</h4>
+                    <p>Identify the right AI opportunities for your business.</p>
+                </div>
+
+                <div class="p-6 rounded-xl shadow-lg border border-gray-200 bg-white interactive-card process-card"
+                    data-index="1">
+                    <i class="fas fa-pencil-ruler text-4xl text-primary-red mb-4"></i>
+                    <h4 class="text-xl font-semibold text-gray-800 mb-3">Deployment & Training</h4>
+                    <p>Smooth rollout with client training for maximum adoption.</p>
+                </div>
+
+                <div class="p-6 rounded-xl shadow-lg border border-gray-200 bg-white interactive-card process-card"
+                    data-index="2">
+                    <i class="fas fa-mobile-alt text-4xl text-primary-red mb-4"></i>
+                    <h4 class="text-xl font-semibold text-gray-800 mb-3">Custom AI Model Integration</h4>
+                    <p>Deploy OpenAI APIs tailored to specific needs.</p>
+                </div>
+
+                <div class="p-6 rounded-xl shadow-lg border border-gray-200 bg-white interactive-card process-card"
+                    data-index="3">
+                    <i class="fas fa-check-circle text-4xl text-primary-red mb-4"></i>
+                    <h4 class="text-xl font-semibold text-gray-800 mb-3">Ongoing Support</h4>
+                    <p>Continuous improvements to keep AI solutions effective and relevant.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 bg-light-bg">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-primary-red text-xl font-semibold uppercase mb-4">Why Choose Us?</h2>
+            <p class="section-title max-w-3xl mx-auto mb-12">Why Choose Our OpenAI Development Services?
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                <div class="p-6 bg-white rounded-xl shadow-lg interactive-card">
+                    <i class="fas fa-code text-6xl text-primary-red mb-6"></i>
+                    <h4 class="text-2xl font-semibold text-gray-800 mb-3">Expert AI Team</h4>
+                    <p>Skilled developers with hands-on OpenAI integration expertise.</p>
+                </div>
+
+                <div class="p-6 bg-white rounded-xl shadow-lg interactive-card">
+                    <i class="fas fa-tachometer-alt text-6xl text-primary-red mb-6"></i>
+                    <h4 class="text-2xl font-semibold text-gray-800 mb-3">Tailored AI Solutions</h4>
+                    <p>Built around your workflows and business models</p>
+                </div>
+
+                <div class="p-6 bg-white rounded-xl shadow-lg interactive-card">
+                    <i class="fas fa-hands-helping text-6xl text-primary-red mb-6"></i>
+                    <h4 class="text-2xl font-semibold text-gray-800 mb-3">Scalable & Secure</h4>
+                    <p>Enterprise-ready deployments with robust data protection.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="secondary-cta-section relative">
+        <!-- Background Image -->
+        <img src="../Images/openai.webp" alt="Lead the Digital Revolution with OpenAI"
+            class="background-image w-full h-full object-cover absolute inset-0">
+
+        <!-- Overlay -->
+        <div class="secondary-overlay absolute inset-0 bg-black/50"></div>
+
+        <!-- Content -->
+        <div class="secondary-cta-content relative z-10 text-center px-4 py-16">
+            <h2 style="color: aqua;" class="secondary-cta-heading text-aqua text-3xl md:text-5xl font-bold mb-4">
+                Lead the Digital Revolution with OpenAI
+            </h2>
+            <b>
+                <p class="text-lg font-light max-w-4xl mx-auto">
+                    OpenAI isn’t just a tool—it’s a game-changer. With <strong>Guru Software Solution</strong>, you get
+                    AI-powered solutions that drive efficiency, enhance customer experience, and position your business
+                    at the forefront of the digital revolution.
+                </p>
+            </b>
+        </div>
+    </section>
+
+
+
+
+    <!--OpenAI Javascript-->
+    <script>
+        // === 1. Client Counter Animation (Uses 470+ as per the template) ===
+        function animateCounter(targetId, endValue, duration) {
+            let startValue = 0;
+            const element = document.getElementById(targetId);
+            const step = Math.ceil(endValue / (duration / 16));
+
+            const counter = setInterval(() => {
+                startValue += step;
+                if (startValue >= endValue) {
+                    clearInterval(counter);
+                    element.textContent = endValue + '+';
+                } else {
+                    element.textContent = startValue + '+';
+                }
+            }, 16);
+        }
+
+        // === 2. Process Card Click Handler (For the 'How We Work' section) ===
+        function setupProcessCardClicks() {
+            const cards = document.querySelectorAll('.process-card');
+
+            cards.forEach(card => {
+                card.addEventListener('click', () => {
+                    // Remove 'active' class from all cards
+                    cards.forEach(c => c.classList.remove('active'));
+
+                    // Add 'active' class to the clicked card
+                    card.classList.add('active');
+                });
+            });
+        }
+
+
+        // Run setup functions when the page loads
+        window.onload = function () {
+            // Animates the client count to 470
+            animateCounter('client-count', 470, 2000);
+
+            // Sets up the click functionality for the 'How We Work' cards
+            setupProcessCardClicks();
+        };
+    </script>
+</body>
+
+</html>

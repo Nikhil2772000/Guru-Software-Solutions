@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xamarin Mobile App Development - Guru Software Solution</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        /* --- BRAND COLORS --- */
+        :root {
+            --brand-red: #e91b0c;
+            --brand-color: #e925df;
+            --brand-text: #114ea3;
+            --brand-white: #ffffff;
+            --brand-light-gray: #f8fafc;
+        }
+
+        body {
+            background: var(--brand-light-gray);
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* 1. Hero Banner: Matching Screenshot (793).jpg visual */
+        .hero-banner {
+            background-color: var(--brand-red);
+            /* Placeholder for subtle pattern */
+            background-image: url('../Images/app\ demo.webp');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            height: 400px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        /* 3. Why Our Services (Matching Screenshot 806).jpg structure */
+        .capabilities-section {
+            background-color: var(--brand-color);
+            position: relative;
+            padding: 100px 0;
+            /* Increased padding */
+            /* Placeholder: Ideally use a data analysis background image */
+            background-image: url('../Images/data\ ana.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .capabilities-section::before {
+            /* Overlay on the left background image part */
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 50%;
+            height: 100%;
+            background-color: rgba(255, 255, 255, 0.85);
+            z-index: 1;
+        }
+
+        .capabilities-image-container {
+            position: relative;
+            z-index: 2;
+        }
+
+        .capabilities-content-box {
+            position: relative;
+            z-index: 10;
+            background-color: var(--brand-white);
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            max-width: 550px;
+            margin: 0 auto;
+        }
+
+        @media (min-width: 1024px) {
+            .capabilities-content-box {
+                margin-left: 0;
+                /* Keeps content box on the right on desktop */
+            }
+        }
+
+        /* 3. About Section Image Grid & Logo Positioning (Matching Screenshot 794.jpg) */
+        .about-image-grid {
+            position: relative;
+            height: 400px;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .about-image-grid img {
+            border-radius: 8px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            object-fit: cover;
+        }
+
+        /* Main app development visual on the left (Screenshot 794.jpg) */
+        .img-main {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 85%;
+            height: 85%;
+            z-index: 1;
+            /* Removed placeholder background-color */
+        }
+
+        /* Small image on the bottom left (hands on tablet/papers) */
+        .img-small-left {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50%;
+            height: 35%;
+            z-index: 3;
+            background-color: white;
+            /* For the white background effect */
+            padding: 5px;
+            box-sizing: border-box;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        .img-small-left img {
+            width: 100%;
+            height: 100%;
+        }
+
+
+        /* The Apple/iOS Ecosystem visual (Screenshot 794.jpg) */
+        .img-overlay {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 60%;
+            height: 50%;
+            z-index: 2;
+            padding: 10px;
+            background-color: var(--brand-white);
+        }
+
+        /* The 470+ Clients Card (Matching Screenshot 794.jpg) */
+        .client-count-card {
+            position: absolute;
+            top: 0;
+            right: 5%;
+            transform: none;
+            z-index: 3;
+            background-color: var(--brand-red);
+            color: var(--brand-white);
+            padding: 20px 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+
+        /* 4. Our Xamarin Development Services Icons (Matching Screenshot 796.png) */
+        .service-card {
+            background-color: var(--brand-white);
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            /* Added transition for the active state */
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        /* NEW: Active State for Service Cards */
+        .service-card.active {
+            background-color: var(--brand-red) !important;
+            box-shadow: 0 10px 20px rgba(139, 0, 0, 0.3) !important;
+            transform: translateY(-5px);
+        }
+
+        .service-card.active * {
+            color: var(--brand-white) !important;
+        }
+
+        .service-card.active .service-icon {
+            border-color: var(--brand-white) !important;
+        }
+
+        .service-card:hover {
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .service-icon {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            width: 80px;
+            height: 80px;
+            border: 3px solid var(--brand-red);
+            border-radius: 15px;
+            margin-bottom: 20px;
+            position: relative;
+            transform: rotate(5deg);
+            transition: all 0.3s ease;
+        }
+
+        .service-icon i {
+            font-size: 36px;
+            color: var(--brand-red);
+            transition: all 0.3s ease;
+            transform: rotate(-5deg);
+        }
+
+        /* 5. Why Choose Us Card (Matching Screenshot 797.png) - Styles are fine from previous iteration */
+        .choose-us-card {
+            background-color: var(--brand-white);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .choose-us-card.highlight {
+            border-color: var(--brand-red);
+            box-shadow: 0 0 0 5px rgba(139, 0, 0, 0.1);
+        }
+
+        .choose-us-icon-container {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            width: 80px;
+            height: 80px;
+            border: 3px solid var(--brand-red);
+            border-radius: 50%;
+            margin-bottom: 20px;
+        }
+
+        .choose-us-icon-container i {
+            font-size: 36px;
+            color: var(--brand-red);
+        }
+
+        .choose-us-card.highlight .choose-us-icon-container {
+            border-color: var(--brand-red);
+            background-color: rgba(139, 0, 0, 0.1);
+        }
+
+        /* 6. Secondary CTA Section: Matching Screenshot (798).jpg visual */
+        .secondary-cta-section {
+            position: relative;
+            padding: 80px 0;
+            text-align: center;
+            overflow: hidden;
+            background-color: var(--brand-red);
+            background-image: url('../Images/app\ demo.webp');
+        }
+
+        .secondary-cta-section .btn-secondary-cta {
+            display: inline-block;
+            background-color: white;
+            color: var(--brand-red);
+            padding: 0.75rem 2rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            margin-top: 1.5rem;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            text-decoration: none;
+        }
+
+        .secondary-cta-section .btn-secondary-cta:hover {
+            background-color: #f3f4f6;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="hero-banner">
+        <h1 style="color: white;" class="relative text-5xl md:text-6xl font-extrabold text-white tracking-widest z-10">
+            MOBILE APP
+            DEVELOPMENT (XAMARIN)</h1>
+    </div>
+
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4 flex flex-col lg:flex-row items-center justify-between">
+
+            <div class="lg:w-1/2 relative mb-16 lg:mb-0">
+                <div class="relative about-image-grid shadow-xl rounded-lg overflow-hidden">
+                    <img src="../Images/App-development-with-Xamarin.jpg" alt="Cross-Platform App Visual"
+                        class="w-full h-full object-cover">
+
+                    <div class="client-count-card">
+                        <span id="client-count" class="text-4xl font-bold">0</span>
+                        <p class="text-sm">Worldwide Clients</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:w-1/2 lg:pl-16">
+                <p class="text-lg font-semibold mb-2" style="color: var(--brand-red);">About</p>
+                <h2 class="text-2xl font-semibold mb-2 text-gray-800" style="color: var(--brand-color);">Mobile App
+                    Development
+                </h2>
+                <h3 class="text-4xl font-bold mb-6 text-gray-900 leading-tight">Transforming Ideas into <br>Powerful
+                    Mobile Apps</h3>
+                <p class="mb-4 text-gray-600">
+                    Mobile technology is transforming the way businesses connect with their customers, and at
+                    <strong class="text-red-700" style="color: var(--brand-red);">Guru Software Solution</strong>,
+                    we build powerful, scalable, and high-performing mobile applications using
+                    <strong>Xamarin</strong> to help you stay ahead in the digital era. Our
+                    <strong>Mobile App Development Services</strong> enable seamless experiences across Android, iOS,
+                    and Windows,
+                    ensuring consistency, reliability, and exceptional user engagement.
+                </p>
+
+                <p class="mb-4 text-gray-600">
+                    From startups to established enterprises, we craft mobile solutions tailored to unique business
+                    needs. Whether it's
+                    <strong class="font-semibold text-gray-700">custom app development, API integration, UI/UX design,
+                        or ongoing
+                        maintenance</strong>, our Xamarin experts ensure faster development, cost efficiency, and
+                    native-like performance.
+                    We deliver intuitive, feature-rich applications that enhance user satisfaction and drive measurable
+                    business growth.
+                </p>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="capabilities-section relative overflow-hidden">
+        <div class="container mx-auto px-4 relative z-10 flex flex-col lg:flex-row items-center justify-end">
+            <div class="lg:w-1/2">
+                <div class="capabilities-content-box">
+                    <h3 class="text-3xl font-bold mb-6 text-gray-900">Why Xamarin For Mobile App Development?</h3>
+                    <ul class="space-y-5 text-gray-700">
+                        <li>
+                            <p class="font-semibold text-lg text-gray-900"><strong
+                                    style="color: var(--brand-red);">Cross-Platform Compatibility</strong> – Build once,
+                                deploy everywhere.</p>
+                        </li>
+                        <li>
+                            <p class="font-semibold text-lg text-gray-900"><strong
+                                    style="color: var(--brand-red);">Native Performance</strong> – Deliver apps with the
+                                look, feel, and performance of native applications.</p>
+                        </li>
+                        <li>
+                            <p class="font-semibold text-lg text-gray-900"><strong
+                                    style="color: var(--brand-red);">Cost-Effective</strong> – Save time and resources
+                                by reusing code across platforms.</p>
+                        </li>
+                        <li>
+                            <p class="font-semibold text-lg text-gray-900"><strong
+                                    style="color: var(--brand-red);">Faster Development</strong> – Streamlined
+                                development cycle with shared codebase.</p>
+                        </li>
+                        <li>
+                            <p class="font-semibold text-lg text-gray-900"><strong
+                                    style="color: var(--brand-red);">Seamless Integration</strong> – Easily integrate
+                                with APIs, cloud services, and enterprise solutions.</p>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-4xl font-bold mb-10 text-gray-900">Our Xamarin Development Services</h2>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+
+                <div class="service-card active">
+                    <div class="service-icon mx-auto">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2 text-gray-900">Custom App Development</h3>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon mx-auto">
+                        <i class="fas fa-sitemap"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2 text-gray-900">Enterprise Solutions</h3>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon mx-auto">
+                        <i class="fas fa-pencil-ruler"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2 text-gray-900">UI/UX Design</h3>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon mx-auto">
+                        <i class="fas fa-bug"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2 text-gray-900">App Testing & Maintenance</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4 text-center">
+            <p class="font-semibold mb-2" style="color: var(--brand-red);">Why Choose Us?</p>
+            <h2 class="text-4xl font-bold mb-10 text-gray-900 leading-snug">
+                One Code. Multiple Platforms.<br><span style="color: var(--brand-red);">Endless Possibilities.</span>
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+
+                <div class="choose-us-card">
+                    <div class="choose-us-icon-container mx-auto">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 text-gray-900">Expert Xamarin Developers</h3>
+                    <p class="text-gray-600 max-w-sm mx-auto">Skilled professionals with hands-on experience in building
+                        cross-platform apps.</p>
+                </div>
+
+                <div class="choose-us-card highlight">
+                    <div class="choose-us-icon-container mx-auto">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 text-gray-900">High-Quality & Scalable Solutions</h3>
+                    <p class="text-gray-600 max-w-sm mx-auto">We ensure apps are secure, future-ready, and perform
+                        seamlessly across devices.</p>
+                </div>
+
+                <div class="choose-us-card">
+                    <div class="choose-us-icon-container mx-auto">
+                        <i class="fas fa-shipping-fast"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 text-gray-900">On-Time & Reliable Delivery</h3>
+                    <p class="text-gray-600 max-w-sm mx-auto">Agile approach that guarantees timely project completion
+                        within budget.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="secondary-cta-section">
+        <div class="absolute inset-0 opacity-20" style="background-image: url('../Images/app\ demo.webp')">
+        </div>
+        <div class="container mx-auto text-center relative z-10">
+            <h2 class="text-5xl font-extrabold text-white tracking-wide mb-4">Let’s Build the Future Together</h2>
+            <b>
+                <p style="color: black;" class="text-lg text-white max-w-4xl mx-auto">
+                    At Guru Software Solution, we don’t just develop apps—we create digital experiences that connect
+                    businesses with people. With our expertise in Xamarin and a client-first approach, we are committed
+                    to
+                    turning your vision into a high-performing mobile solution.
+                </p>
+            </b>
+        </div>
+    </section>
+
+    <!--Mobile App Javascript-->
+    <script>
+        // === 1. Client Counter Animation ===
+        function startCounter(targetId, targetValue, duration) {
+            const element = document.getElementById(targetId);
+            if (!element) return;
+
+            let start = 0;
+            const step = Math.ceil(targetValue / (duration / 16));
+
+            const counter = setInterval(() => {
+                start += step;
+                if (start >= targetValue) {
+                    start = targetValue;
+                    clearInterval(counter);
+                }
+                element.textContent = start + '+';
+            }, 16);
+        }
+
+        // === 2. Choose Us Card Interactivity (For 'Why Choose Us') ===
+        function setupChooseUsCardClicks() {
+            const cards = document.querySelectorAll('.choose-us-card');
+
+            cards.forEach(card => {
+                card.addEventListener('click', () => {
+                    // Remove 'highlight' from all cards first
+                    cards.forEach(c => c.classList.remove('highlight'));
+
+                    // Add 'highlight' to the clicked card
+                    card.classList.add('highlight');
+                });
+            });
+        }
+
+        // === 3. Service Card Interactivity (For 'Our Xamarin Development Services' - NEW) ===
+        function setupServiceCardClicks() {
+            const cards = document.querySelectorAll('.service-card');
+
+            cards.forEach(card => {
+                card.addEventListener('click', () => {
+                    // 1. Remove 'active' from all cards
+                    cards.forEach(c => c.classList.remove('active'));
+
+                    // 2. Add 'active' to the clicked card
+                    card.classList.add('active');
+                });
+            });
+        }
+
+
+        // === 4. Run Setup Functions ===
+        const clientCountElement = document.getElementById('client-count');
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    // Target 470 in 2000ms (2 seconds)
+                    startCounter('client-count', 470, 2000);
+                    observer.unobserve(entry.target); // Stop observing once started
+                }
+            });
+        }, {
+            threshold: 0.5 // Start when 50% of the element is visible
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Start observing the client count element
+            if (clientCountElement) {
+                observer.observe(clientCountElement);
+            }
+
+            // Sets up the click functionality for the 'Why Choose Us' cards
+            setupChooseUsCardClicks();
+
+            // Sets up the click functionality for the 'Our Services' cards
+            setupServiceCardClicks();
+        });
+    </script>
+</body>
+
+</html>

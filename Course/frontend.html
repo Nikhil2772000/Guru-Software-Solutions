@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frontend Development - Guru Software Solution</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* ================================================================
+   GLOBAL COLOR VARIABLES
+================================================================ */
+        :root {
+            --brand-red: #ee0808;
+            --brand-color: #0be4ae;
+            --primary-red: #f3550c;
+            --brand-text: #114ea3;
+            --brand-white: #ffffff;
+            --brand-light-gray: #f8fafc;
+        }
+
+        /* ================================================================
+   BASE STYLES
+================================================================ */
+        body {
+            background: #f8fafc;
+            color: var(--font-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* ================================================================
+   HERO BANNER
+================================================================ */
+        .hero-banner {
+            background-image: url('../Images/frontend nicks.jpg');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            height: 400px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .hero-banner::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.65);
+            z-index: 1;
+        }
+
+        /* ================================================================
+   UTILITY CLASSES
+================================================================ */
+        .bg-primary-red {
+            background-color: var(--primary-red);
+        }
+
+        .text-primary-red {
+            color: var(--primary-red);
+        }
+
+        .border-primary-red {
+            border-color: var(--primary-red);
+        }
+
+        /* ================================================================
+   SECTION TITLE
+================================================================ */
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: var(--font-color);
+            text-align: center;
+        }
+
+        /* ================================================================
+   CLIENT COUNTER BOX
+================================================================ */
+        .client-counter-box {
+            background-color: var(--primary-red);
+            padding: 1.5rem 2rem;
+            border-radius: 0.5rem;
+            text-align: center;
+            color: var(--white);
+            z-index: 20;
+        }
+
+        /* ================================================================
+   INTERACTIVE CARDS
+================================================================ */
+        .interactive-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid transparent;
+            border-radius: 0.75rem;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        /* Hover */
+        .interactive-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1),
+                0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            border-color: rgba(96, 81, 233, 0.5);
+        }
+
+        /* Active */
+        .process-card.active {
+            background-color: var(--primary-red);
+            color: var(--white);
+            box-shadow: 0 10px 15px -3px rgba(96, 81, 233, 0.3);
+            border-color: var(--primary-red);
+        }
+
+        .process-card.active i {
+            color: var(--white) !important;
+        }
+
+        .process-card:not(.active) i {
+            color: var(--primary-red);
+        }
+
+        /* ================================================================
+   SECONDARY CTA SECTION
+================================================================ */
+        .secondary-cta-section {
+            position: relative;
+            padding: 80px 0;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .secondary-cta-section .background-image {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0;
+        }
+
+        .secondary-cta-section .secondary-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1;
+        }
+
+        .secondary-cta-section .secondary-cta-content {
+            position: relative;
+            z-index: 2;
+            color: var(--white);
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .secondary-cta-heading {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        @media (min-width: 768px) {
+            .secondary-cta-heading {
+                font-size: 3rem;
+            }
+        }
+
+        /* ================================================================
+   CTA BUTTON
+================================================================ */
+        .secondary-cta-section .btn-secondary-cta {
+            display: inline-block;
+            background-color: var(--white);
+            color: var(--primary-red);
+            padding: 0.75rem 2rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            margin-top: 1.5rem;
+            text-decoration: none;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Hover */
+        .secondary-cta-section .btn-secondary-cta:hover {
+            background-color: #f3f4f6;
+            transform: translateY(-2px);
+        }
+
+        /* ================================================================
+   MOBILE RESPONSIVE (Max-width: 480px)
+================================================================ */
+        @media (max-width: 480px) {
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .hero-banner {
+                height: 300px;
+            }
+
+            .secondary-cta-section {
+                padding: 60px 0;
+            }
+
+            .secondary-cta-heading {
+                font-size: 2rem;
+            }
+
+            .secondary-cta-section .btn-secondary-cta {
+                padding: 0.6rem 1.4rem;
+                font-size: 0.9rem;
+                border-radius: 0.45rem;
+                margin-top: 1rem;
+            }
+
+            .secondary-cta-section .btn-secondary-cta:hover {
+                transform: translateY(-1px);
+            }
+        }
+    </style>
+</head>
+
+<body class="font-sans text-gray-700 bg-white">
+
+    <div class="hero-banner">
+        <h1 style="color: aqua;" class="relative text-5xl md:text-6xl font-extrabold text-white tracking-widest z-10">UI
+            Development</h1>
+    </div>
+
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4 md:flex items-center">
+
+            <div class="md:w-1/2 mb-12 md:mb-0 relative md:pr-12">
+                <div class="w-full h-96 bg-gray-100 rounded-lg overflow-hidden shadow-xl"
+                    style="background-image: url('../Images/frontend.jpg'); background-size: cover; background-position: center;">
+                </div>
+
+                <div class="client-counter-box absolute top-4 right-0 transform translate-x-1/4 -translate-y-1/4">
+                    <div class="text-5xl font-bold text-white" id="client-count">0+</div>
+                    <div class="text-sm font-light text-white whitespace-nowrap"><b>Worldwide Clients</b></div>
+                </div>
+
+                <div
+                    class="absolute left-0 bottom-0 transform translate-y-1/4 w-32 h-32 bg-white p-4 rounded-xl shadow-lg border border-gray-100 flex items-center justify-center">
+                    <img src="../Images/react.png" alt="React Logo" class="w-full h-full object-contain rounded-xl">
+                </div>
+                <div
+                    class="absolute right-12 bottom-0 transform translate-y-1/4 w-32 h-32 bg-white p-4 rounded-xl shadow-lg border border-gray-100 flex items-center justify-center">
+                    <img src="../Images/angular'.jpeg" alt="Angular Logo" class="w-full h-full object-cover rounded-xl">
+                </div>
+            </div>
+
+            <div class="lg:w-1/2 lg:pl-16">
+                <p class="text-lg font-semibold mb-2" style="color: var(--brand-red);">About</p>
+                <h2 class="text-2xl font-semibold mb-4 text-gray-800"> UI Developer</h2>
+                <h2 class="section-title mb-6">Building Engaging UIs with Modern Frameworks.</h2>
+                <p class="mb-4 text-gray-600">The user interface is the face of your business. At <strong
+                        class="text-red-700" style="color: var(--brand-red);">Guru Software Solution</strong>, we craft
+                    highly responsive, visually appealing, and user-centric <strong
+                        class="font-semibold text-gray-700">frontend solutions</strong> using leading frameworks like
+                    <strong class="font-semibold text-gray-700">React</strong> and <strong
+                        class="font-semibold text-gray-700">Angular</strong>. Our focus is on delivering exceptional
+                    <strong class="font-semibold text-gray-700">UI/UX</strong> experiences.
+                </p>
+                <p class="mb-4 text-gray-600">We ensure cross-browser compatibility, blazing-fast load times, and
+                    superior performance. From dynamic single-page applications to robust enterprise portals, our team
+                    transforms your vision into a seamless digital experience that drives conversions and enhances
+                    customer satisfaction.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 bg-light-bg">
+        <div class="container mx-auto px-4 md:flex items-start">
+            <div class="md:w-1/2 mb-12 md:mb-0 overflow-hidden rounded-xl shadow-2xl">
+                <img src="../Images/ux.jpg" alt="UI/UX design team collaborating" class="w-full h-auto object-cover">
+            </div>
+
+            <div class="md:w-1/2 md:pl-12 bg-white p-8 rounded-xl shadow-xl">
+                <h3 class="text-3xl font-bold text-gray-800 mb-6">Key Capabilities</h3>
+                <ul class="space-y-4 text-lg">
+                    <li>
+                        <strong class="text-primary-red">React Development</strong> – High-performance, component-based
+                        UIs for dynamic applications.
+                    </li>
+                    <li>
+                        <strong class="text-primary-red">Angular Solutions</strong> – Building large-scale,
+                        enterprise-grade applications with robust architecture.
+                    </li>
+                    <li>
+                        <strong class="text-primary-red">Advanced UI/UX Design</strong> – Focus on usability,
+                        accessibility, and modern design principles.
+                    </li>
+                    <li>
+                        <strong class="text-primary-red">Progressive Web Apps (PWAs)</strong> – Creating fast, reliable,
+                        and engaging experiences.
+                    </li>
+                    <li>
+                        <strong class="text-primary-red">Performance Optimization</strong> – Expertise in reducing load
+                        times and maximizing responsiveness.
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="section-title mb-12">How We Work</h2>
+            <div id="process-cards" class="grid grid-cols-1 md:grid-cols-4 gap-8">
+
+                <div class="p-6 rounded-xl shadow-lg border border-gray-200 bg-white interactive-card process-card active"
+                    data-index="0">
+                    <i class="fas fa-sitemap text-4xl mb-4"></i>
+                    <h4 class="text-xl font-semibold mb-3">Discovery & Wireframing</h4>
+                    <p>Defining scope, user flows, and skeletal structure (UX).</p>
+                </div>
+
+                <div class="p-6 rounded-xl shadow-lg border border-gray-200 bg-white interactive-card process-card"
+                    data-index="1">
+                    <i class="fas fa-palette text-4xl text-primary-red mb-4"></i>
+                    <h4 class="text-xl font-semibold text-gray-800 mb-3">Visual Design (UI)</h4>
+                    <p>Creating mockups, prototypes, and final aesthetic assets.</p>
+                </div>
+
+                <div class="p-6 rounded-xl shadow-lg border border-gray-200 bg-white interactive-card process-card"
+                    data-index="2">
+                    <i class="fas fa-laptop-code text-4xl text-primary-red mb-4"></i>
+                    <h4 class="text-xl font-semibold text-gray-800 mb-3">Development & Integration</h4>
+                    <p>Writing clean, modular code using React, Angular, or Vue.</p>
+                </div>
+
+                <div class="p-6 rounded-xl shadow-lg border border-gray-200 bg-white interactive-card process-card"
+                    data-index="3">
+                    <i class="fas fa-rocket text-4xl text-primary-red mb-4"></i>
+                    <h4 class="text-xl font-semibold text-gray-800 mb-3">Quality Assurance & Launch</h4>
+                    <p>Testing responsiveness, performance, and final deployment.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 bg-light-bg">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-primary-red text-xl font-semibold uppercase mb-4">Why Choose Us?</h2>
+            <p class="section-title max-w-3xl mx-auto mb-12">Crafting Digital Fronts That Convert and Delight.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                <div class="p-6 bg-white rounded-xl shadow-lg interactive-card">
+                    <i class="fas fa-hand-pointer text-6xl text-primary-red mb-6"></i>
+                    <h4 class="text-2xl font-semibold text-gray-800 mb-3">UX-First Approach</h4>
+                    <p>Designs centered on intuitive user journeys and high engagement.</p>
+                </div>
+
+                <div class="p-6 bg-white rounded-xl shadow-lg interactive-card">
+                    <i class="fas fa-layer-group text-6xl text-primary-red mb-6"></i>
+                    <h4 class="text-2xl font-semibold text-gray-800 mb-3">Framework Mastery</h4>
+                    <p>Deep expertise in <strong>React, Angular, Vue</strong>, and native JavaScript.</p>
+                </div>
+
+                <div class="p-6 bg-white rounded-xl shadow-lg interactive-card">
+                    <i class="fas fa-globe text-6xl text-primary-red mb-6"></i>
+                    <h4 class="text-2xl font-semibold text-gray-800 mb-3">Cross-Browser Compatibility</h4>
+                    <p>Flawless performance across all modern browsers and devices.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="secondary-cta-section">
+        <img src="../Images/frontend nicks.jpg" alt="Let’s Build Your Website" class="background-image">
+
+        <div class="secondary-overlay"></div>
+
+        <div class="secondary-cta-content">
+            <h2 style="color: aqua;" class="secondary-cta-heading">Let’s Build Your Website</h2>
+            <b>
+                <p class="text-lg font-light max-w-4xl mx-auto mb-4">
+
+                </p>UI Development isn’t just about visuals — it’s about creating seamless, intelligent user
+                experiences.
+                With Guru Software Solution, you get enterprise-grade solutions that combine performance, security, and
+                scalability, ensuring your business stays ahead in the digital era.
+            </b>
+        </div>
+    </section>
+
+    <!--Frontend Javascript-->
+    <script>
+        // === 1. Client Counter Animation (Retained for 470+) ===
+        function animateCounter(targetId, endValue, duration) {
+            let startValue = 0;
+            const element = document.getElementById(targetId);
+            const step = Math.ceil(endValue / (duration / 16));
+
+            const counter = setInterval(() => {
+                startValue += step;
+                if (startValue >= endValue) {
+                    clearInterval(counter);
+                    element.textContent = endValue + '+';
+                } else {
+                    element.textContent = startValue + '+';
+                }
+            }, 16);
+        }
+
+        // === 2. Process Card Click Handler (Retained for interactivity) ===
+        function setupProcessCardClicks() {
+            const cards = document.querySelectorAll('.process-card');
+
+            cards.forEach(card => {
+                card.addEventListener('click', () => {
+                    // Remove 'active' class from all cards
+                    cards.forEach(c => c.classList.remove('active'));
+
+                    // Add 'active' class to the clicked card
+                    card.classList.add('active');
+                });
+            });
+        }
+
+
+        // Run setup functions when the page loads
+        window.onload = function () {
+            // Animates the client count to 470
+            animateCounter('client-count', 470, 2000);
+
+            // Sets up the click functionality for the 'How We Work' cards
+            setupProcessCardClicks();
+        };
+    </script>
+</body>
+
+</html>

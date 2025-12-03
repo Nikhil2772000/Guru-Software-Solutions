@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT Consulting & Cloud Services - Guru Software Solution</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        /* ----------------------------------------------------------
+   BRAND COLORS
+---------------------------------------------------------- */
+        :root {
+             --brand-red: #f10909;
+            --brand-color: #ca0fa2;
+            --brand-text: #114ea3;
+            --brand-white: #ffffff;
+            --brand-light-gray: #f8fafc;
+        }
+
+        body {
+            background: var(--brand-light-gray);
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ----------------------------------------------------------
+   1. HERO BANNER
+---------------------------------------------------------- */
+        .hero-banner {
+            background-color: var(--brand-color);
+            background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+                url("../Images/IT Consult.avif");
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            height: 400px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        /* ----------------------------------------------------------
+   2. ABOUT SECTION
+---------------------------------------------------------- */
+        .about-section {
+            padding: 80px 0;
+            background-color: var(--brand-white);
+        }
+
+        /* Client Count Card */
+        .client-count-card {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 3;
+            background-color: var(--brand-color);
+            color: var(--brand-white);
+            padding: 20px 30px;
+            border-radius: 10px;
+            width: 180px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Desktop reposition */
+        @media (min-width: 1024px) {
+            .client-count-card {
+                top: 0;
+                left: unset;
+                right: 0;
+                transform: translateY(-50%);
+            }
+        }
+
+        /* About Image Grid */
+        .about-image-grid {
+            position: relative;
+            height: 450px;
+            width: 100%;
+            margin-bottom: 50px;
+        }
+
+        .img-main {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 8px;
+            z-index: 1;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        /* ----------------------------------------------------------
+   3. CAPABILITIES SECTION
+---------------------------------------------------------- */
+        .capabilities-section {
+            padding: 100px 0;
+            background-image: url("../Images/it station.webp");
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .capabilities-section::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.65);
+            z-index: 1;
+        }
+
+        .capabilities-content-box {
+            position: relative;
+            z-index: 10;
+            background-color: var(--brand-white);
+            padding: 40px;
+            border-radius: 10px;
+            width: 100%;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .capabilities-content-box ul li strong {
+            color: var(--brand-color);
+            display: block;
+            font-size: 1.125rem;
+        }
+
+        /* ----------------------------------------------------------
+   4. SERVICE CARDS
+---------------------------------------------------------- */
+        .service-card {
+            background-color: var(--brand-white);
+            border-radius: 10px;
+            padding: 30px 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: 0.3s ease;
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .service-icon-box {
+            width: 80px;
+            height: 80px;
+            border: 2px solid var(--brand-color);
+            border-radius: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 15px;
+            transition: 0.3s ease;
+        }
+
+        .service-icon-box i {
+            font-size: 36px;
+            color: var(--brand-color);
+        }
+
+        .service-card:hover .service-icon-box {
+            background-color: var(--brand-color);
+        }
+
+        .service-card:hover .service-icon-box i {
+            color: var(--brand-white);
+        }
+
+        /* ----------------------------------------------------------
+   5. WHY CHOOSE US
+---------------------------------------------------------- */
+        .choose-us-card {
+            background-color: var(--brand-white);
+            padding: 30px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s ease;
+            display: flex;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .icon-line-art {
+            font-size: 50px;
+            color: var(--brand-color);
+            margin-bottom: 15px;
+        }
+
+        /* ----------------------------------------------------------
+   6. SECONDARY CTA
+---------------------------------------------------------- */
+        .secondary-cta-section {
+            padding: 80px 0;
+            text-align: center;
+            background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+                url("../Images/IT SECURE.webp");
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .secondary-cta-section .btn-secondary-cta {
+            display: inline-block;
+            background-color: white;
+            color: var(--brand-color);
+            padding: 0.75rem 2rem;
+            border-radius: 0.5rem;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s ease;
+        }
+
+        .secondary-cta-section .btn-secondary-cta:hover {
+            background-color: #f4f4f4;
+            transform: translateY(-2px);
+        }
+
+        /* ----------------------------------------------------------
+   MOBILE MEDIA QUERY (max-width: 768px)
+---------------------------------------------------------- */
+        @media (max-width: 768px) {
+
+            .hero-banner {
+                height: 260px;
+                padding: 20px;
+                background-position: top;
+            }
+
+            .about-section {
+                padding: 50px 0;
+                text-align: center;
+            }
+
+            .about-image-grid {
+                height: 260px;
+                margin-bottom: 40px;
+            }
+
+            .client-count-card {
+                width: 150px;
+                padding: 14px 18px;
+                font-size: 14px;
+                top: 0;
+                transform: translate(-50%, -40%);
+            }
+
+            .capabilities-section {
+                padding: 60px 15px;
+                text-align: center;
+            }
+
+            .capabilities-content-box {
+                padding: 25px;
+            }
+
+            .service-card {
+                padding: 20px;
+                min-height: auto;
+            }
+
+            .choose-us-card {
+                padding: 20px;
+            }
+
+            .icon-line-art {
+                font-size: 42px;
+            }
+
+            .secondary-cta-section {
+                padding: 60px 20px;
+                background-position: center right;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="hero-banner">
+        <h1 class="relative text-4xl md:text-5xl font-extrabold text-white tracking-wider z-10"> IT Consulting
+        </h1>
+    </div>
+
+    <section class="about-section">
+        <div class="container mx-auto px-4 flex flex-col lg:flex-row items-center justify-between">
+
+            <div class="lg:w-1/2 relative mb-16 lg:mb-0">
+                <div class="relative about-image-grid shadow-xl rounded-lg overflow-hidden">
+                    <img src="../Images/IT HUB.jpg" alt="Cross-Platform App Visual" class="w-full h-full object-cover">
+
+                    <div class="client-count-card">
+                        <span id="client-count" class="text-4xl font-bold">0</span>
+                        <p class="text-sm">Worldwide Clients</p>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="lg:w-1/2 lg:pl-16">
+                <p class="text-lg font-semibold mb-2" style="color: var(--brand-red);">About</p>
+                <h2 class="text-2xl font-semibold mb-2 text-gray-800" style="color: var(--brand-color);">Cloud Services
+                </h2>
+                <h3 class="text-4xl font-bold mb-6 text-gray-900 leading-tight">
+                    Transforming Businesses with Strategic IT Consulting
+                </h3>
+
+                <p class="mb-4 text-gray-600">
+                    In today’s rapidly evolving digital landscape, having the right technology strategy is essential. At
+                    <strong class="text-red-700" style="color: var(--brand-red);">Guru Software Solution</strong>,
+                    our <strong>IT Consulting Services</strong> empower businesses to optimize operations, strengthen
+                    their
+                    infrastructure, and drive innovation. We guide organizations through the complexities of modern IT
+                    environments to ensure sustainable and secure digital growth.
+                </p>
+
+                <p class="mb-4 text-gray-600">
+                    From emerging startups to large enterprises, we deliver consulting strategies tailored to your
+                    unique goals.
+                    Whether it's <strong class="font-semibold text-gray-700">IT roadmap planning, technology
+                        modernization, cloud
+                        consulting, or digital transformation</strong>, our experts help you adopt the right solutions
+                    with confidence.
+                    We ensure every technology investment delivers maximum value, improves efficiency, and enhances
+                    long-term
+                    business resilience.
+                </p>
+
+            </div>
+        </div>
+
+    </section>
+
+    <section class="capabilities-section relative overflow-hidden">
+        <div class="container mx-auto px-4 relative z-10 flex flex-col lg:flex-row items-center justify-end">
+
+            <div class="lg:w-1/2 ml-auto">
+                <div class="capabilities-content-box">
+                    <h3 class="text-3xl font-bold mb-6 text-gray-900">Why Choose Our IT Services?</h3>
+                    <ul class="space-y-4 text-gray-700">
+                        <li>
+                            <strong style="color: var(--brand-color);">Cloud Acceleration</strong> – Smooth cloud
+                            adoption with expert migration and modern cloud-native architecture on AWS, Azure, and
+                            Google Cloud.
+                        </li>
+                        <li>
+                            <strong style="color: var(--brand-color);">IT Strategy & Consulting</strong> – Tailored
+                            technology roadmaps aligned with your business goals to enable sustainable digital growth.
+                        </li>
+                        <li>
+                            <strong style="color: var(--brand-color);">Cybersecurity & Compliance</strong> – End-to-end
+                            security governance, proactive threat protection, and compliance with industry standards.
+                        </li>
+                        <li>
+                            <strong style="color: var(--brand-color);">Infrastructure Modernization</strong> – Enhancing
+                            performance and scalability through optimized IT systems and next-gen frameworks.
+                        </li>
+                        <li>
+                            <strong style="color: var(--brand-color);">24/7 IT Managed Services</strong> –
+                            Round-the-clock monitoring, support, and maintenance to keep IT operations running without
+                            disruption.
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-4xl font-bold mb-10 text-gray-900">Our Core IT Offerings</h2>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+
+                <div class="service-card">
+                    <div class="service-icon-box mx-auto">
+                        <i class="fas fa-cloud"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2 text-gray-900">Cloud Adoption & Management</h3>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon-box mx-auto">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2 text-gray-900">Enterprise Cybersecurity</h3>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon-box mx-auto">
+                        <i class="fas fa-project-diagram"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2 text-gray-900">IT Strategy & Roadmapping</h3>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon-box mx-auto">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2 text-gray-900">Managed IT Services (MSP)</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4 text-center">
+            <p class="font-semibold mb-2" style="color: var(--brand-color);">Our Commitment</p>
+            <h2 class="text-4xl font-bold mb-10 text-gray-900 leading-snug">
+                Building IT Solutions That Work <br><span style="color: var(--brand-color);">Smarter For You</span>
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+                <div class="choose-us-card">
+                    <i class="icon-line-art fas fa-user-tie"></i>
+                    <h3 class="text-xl font-semibold mb-3 text-gray-900">Strategic Partnership</h3>
+                    <p class="text-gray-600 max-w-sm mx-auto">We integrate with your team to deliver IT solutions that
+                        drive genuine business value.</p>
+                </div>
+
+                <div class="choose-us-card">
+                    <i class="icon-line-art fas fa-cogs"></i>
+                    <h3 class="text-xl font-semibold mb-3 text-gray-900">Comprehensive Digital Expertise</h3>
+                    <p class="text-gray-600 max-w-sm mx-auto">Deep knowledge across all IT domains, from legacy systems
+                        to the latest cloud technologies.</p>
+                </div>
+
+                <div class="choose-us-card">
+                    <i class="icon-line-art fas fa-chart-bar"></i>
+                    <h3 class="text-xl font-semibold mb-3 text-gray-900">Focus on ROI and Growth</h3>
+                    <p class="text-gray-600 max-w-sm mx-auto">Solutions designed for scalability and efficiency,
+                        ensuring
+                        a strong return on your IT investment.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="secondary-cta-section">
+        <div class="container mx-auto text-center relative z-10">
+            <h2 class="text-5xl font-extrabold text-white tracking-wide mb-4">
+                Build Smarter with Expert IT Consulting
+                Transformation?
+            </h2>
+            <b>
+                <p class="text-lg text-white max-w-4xl mx-auto">
+                    At Guru Software Solution, we bridge the gap between business and technology. Our IT Consulting
+                    services
+                    help you make informed decisions, reduce risks, and accelerate growth with confidence.
+                </p>
+            </b>
+        </div>
+    </section>
+
+    <!--IT Consulting Services-->
+    <script>
+        // 1. Client Counter Animation
+        function animateCounter(id, endValue, duration) {
+            const element = document.getElementById(id);
+            if (!element) return;
+            let start = 0;
+            const interval = Math.ceil(endValue / (duration / 20));
+
+            const counter = setInterval(() => {
+                start += interval;
+                if (start >= endValue) {
+                    start = endValue;
+                    clearInterval(counter);
+                }
+                element.textContent = start + "+"; // Shows 470+
+            }, 20);
+        }
+
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounter("client-count", 470, 2000);
+                    counterObserver.disconnect();
+                }
+            });
+        });
+
+        const clientCountElement = document.getElementById("client-count");
+        if (clientCountElement) {
+            counterObserver.observe(clientCountElement);
+        }
+    </script>
+</body>
+
+</html>

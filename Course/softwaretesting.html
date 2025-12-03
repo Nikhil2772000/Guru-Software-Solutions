@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Software Testing - Guru Software Solution</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        /* ================================================================
+   GLOBAL COLORS  
+================================================================ */
+        :root {
+            --brand-red: #ee0808;
+            --brand-color: #0be4ae;
+            --primary-red: #f3550c;
+            --brand-text: #114ea3;
+            --brand-white: #ffffff;
+            --brand-light-gray: #f8fafc;
+        }
+
+        /* ================================================================
+   BASE BODY STYLE  
+================================================================ */
+        body {
+            background: var(--white);
+            color: var(--gray);
+            font-family: "Inter", sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* ================================================================
+   HERO SECTION  
+================================================================ */
+        .hero-banner {
+            background-image: url('../Images/testing.jpg');
+            height: 380px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-banner::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            /* Blue overlay */
+            z-index: 1;
+        }
+
+        .hero-banner h1 {
+            z-index: 2;
+            font-size: 3.2rem;
+            font-weight: 800;
+            color: var(--white);
+            text-align: center;
+        }
+
+        /* Mobile: Reduce hero height */
+        @media (max-width: 480px) {
+            .hero-banner {
+                height: 260px;
+                padding: 0 1rem;
+            }
+
+            .hero-banner h1 {
+                font-size: 2rem;
+                line-height: 1.3;
+            }
+        }
+
+        /* ================================================================
+   TITLES  
+================================================================ */
+        .section-title {
+            font-size: 2.3rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            text-align: center;
+        }
+
+        /* Mobile Title Resize */
+        @media (max-width: 480px) {
+            .section-title {
+                font-size: 1.7rem;
+            }
+        }
+
+        /* ================================================================
+   CLIENT COUNTER  
+================================================================ */
+        .client-counter-box {
+            background: var(--primary-blue);
+            padding: 1.2rem 2rem;
+            border-radius: 0.75rem;
+            text-align: center;
+            color: var(--white);
+        }
+
+        /* ================================================================
+   INTERACTIVE CARDS  
+================================================================ */
+        .interactive-card {
+            transition: 0.3s;
+            border-radius: 0.75rem;
+            border: 1px solid transparent;
+            background: var(--white);
+        }
+
+        .interactive-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(76, 81, 191, 0.3);
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Active Click */
+        .process-card.active {
+            background: var(--primary-blue);
+            color: var(--white);
+            border-color: transparent;
+        }
+
+        .process-card.active i {
+            color: var(--white) !important;
+        }
+
+        .process-card i {
+            color: var(--primary-blue);
+        }
+
+        .testing-box {
+            background: #ffffff;
+            border-radius: 16px;
+            /* Smooth rounded corners */
+            box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.08);
+            /* Soft modern shadow */
+            padding: 2rem;
+            /* Ensures consistent spacing */
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        /* Hover animation for desktop only */
+        @media (min-width: 768px) {
+            .testing-box:hover {
+                transform: translateY(-5px);
+                box-shadow: 0px 15px 35px rgba(0, 0, 0, 0.12);
+            }
+        }
+
+        .testing-box h3 {
+            color: #1f2937;
+            /* Gray-900 */
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .testing-box ul {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .testing-box ul li {
+            line-height: 1.7;
+            font-size: 1rem;
+        }
+
+        .testing-box ul li strong {
+            color: #111827;
+            /* Darker text for titles */
+        }
+
+        /* --------------------------------------
+   🔹 Mobile Responsive Improvements
+--------------------------------------- */
+        @media (max-width: 640px) {
+            .testing-box {
+                padding: 1.25rem;
+                /* Compact padding for small screens */
+                border-radius: 12px;
+            }
+
+            .testing-box h3 {
+                font-size: 1.5rem;
+                /* Smaller heading for mobile */
+            }
+
+            .testing-box ul li {
+                font-size: 0.95rem;
+                line-height: 1.6;
+            }
+        }
+
+
+
+        /* ================================================================
+   SECONDARY CTA SECTION  
+================================================================ */
+        .secondary-cta-section {
+            position: relative;
+            padding: 80px 0;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .secondary-cta-section .background-image {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0;
+        }
+
+        .secondary-cta-section .secondary-overlay {
+            position: absolute;
+            inset: 0;
+            /* Blue overlay */
+            z-index: 1;
+        }
+
+        .secondary-cta-section .secondary-cta-content {
+            position: relative;
+            z-index: 2;
+            color: var(--white);
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .secondary-cta-section .secondary-cta-heading {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        @media (min-width: 768px) {
+            .secondary-cta-section .secondary-cta-heading {
+                font-size: 3rem;
+            }
+        }
+
+        /* ================================================================
+   CTA BUTTON  
+================================================================ */
+        .secondary-cta-section .btn-secondary-cta {
+            display: inline-block;
+            background-color: var(--white);
+            color: var(--primary-blue);
+            padding: 0.75rem 2rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            margin-top: 1.5rem;
+            text-decoration: none;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .secondary-cta-section .btn-secondary-cta:hover {
+            background-color: #f3f4f6;
+            transform: translateY(-2px);
+        }
+
+        /* ================================================================
+   MOBILE SCREEN FIXES (max-width: 480px)
+================================================================ */
+        @media (max-width: 480px) {
+
+            /* Button scaling */
+            .secondary-cta-section .btn-secondary-cta {
+                padding: 0.6rem 1.4rem;
+                font-size: 0.9rem;
+                border-radius: 0.45rem;
+                margin-top: 1rem;
+            }
+
+            .secondary-cta-section .btn-secondary-cta:hover {
+                transform: translateY(-1px);
+            }
+
+            /* CTA text */
+            .secondary-cta-section .secondary-cta-heading {
+                font-size: 1.8rem;
+            }
+
+            /* Section padding */
+            .secondary-cta-section {
+                padding: 50px 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ✅ Hero -->
+    <div class="hero-banner">
+        <h1 style="color: aqua;" class="relative text-5xl md:text-6xl font-extrabold text-white tracking-widest z-10">
+            Software Testing</h1>
+    </div>
+
+
+    <!-- ✅ About Testing -->
+    <section class="py-16">
+        <div class="container mx-auto px-4 md:flex items-center">
+
+            <div class="md:w-1/2 relative px-4">
+                <div class="w-full h-80 bg-gray-200 rounded-xl shadow-lg"
+                    style="background-image: url('../Images/software.webp'); background-size: cover;"></div>
+
+                <div class="client-counter-box absolute top-4 right-0">
+                    <div id="client-count" class="text-4xl font-bold">0+</div>
+                    <p class="text-sm mt-1 font-light">Worldwide Clients</p>
+                </div>
+            </div>
+
+            <div class="lg:w-1/2 lg:pl-16">
+                <p class="text-lg font-semibold mb-2" style="color: var(--brand-red);">About</p>
+                <h2 class="text-2xl font-semibold mb-4 text-gray-800">Software Testing</h2>
+                <p class="section-title mb-4">Quality That Drives Success</p>
+                <p class="mb-4 text-gray-600">At <strong class="text-red-700" style="color: var(--brand-red);">Guru
+                        Software Solution</strong>, we ensure your applications run flawlessly through rigorous manual
+                    and automated testing services. Our focus is on improving reliability, reducing defects, and
+                    delivering a seamless user experience with advanced quality assurance practices.</p>
+                <p class="mb-4 text-gray-600">From functionality and performance testing to security and usability
+                    testing, our certified QA team delivers software that your users can trust. We help businesses
+                    release high-quality, robust, and reliable applications that meet both industry standards and user
+                    expectations.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ✅ Key Capabilities -->
+    <section class="py-16 bg-light-bg">
+        <div class="container mx-auto px-4 md:flex items-center gap-10">
+
+            <img src="../Images/api.webp" class="md:w-1/2 w-full rounded-xl shadow-xl mb-10 md:mb-0" />
+
+            <div class="md:w-1/2 bg-white p-8 rounded-xl shadow-xl testing-box">
+                <h3 class="text-3xl font-bold mb-6 text-gray-900">Key Capabilities</h3>
+
+                <ul class="space-y-4 text-lg text-gray-700">
+                    <li><strong class="text-gray-900">Manual & Automated Testing –</strong> ensuring maximum reliability
+                        and quality control.</li>
+                    <li><strong class="text-gray-900">Functional Testing –</strong> validating core features work
+                        smoothly and as intended.</li>
+                    <li><strong class="text-gray-900">Performance Testing –</strong> ensuring optimized speed,
+                        responsiveness, and stability.</li>
+                    <li><strong class="text-gray-900">Security Testing –</strong> protecting data, preventing breaches &
+                        removing vulnerabilities.</li>
+                    <li><strong class="text-gray-900">Device & Cross-Browser Testing –</strong> ensuring seamless
+                        operation across all devices & browsers.</li>
+                </ul>
+            </div>
+    </section>
+
+    <!-- ✅ How We Work (Process Flow) -->
+    <section class="py-16">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="section-title mb-12">How We Work</h2>
+
+            <div id="process-cards" class="grid grid-cols-1 md:grid-cols-4 gap-8">
+
+                <div class="p-6 bg-white shadow-lg interactive-card process-card active" data-index="0">
+                    <i class="fas fa-search text-4xl mb-4"></i>
+                    <h4 class="text-xl font-semibold mb-2">Requirement Analysis</h4>
+                    <p>Understanding goals & testing scope.</p>
+                </div>
+
+                <div class="p-6 bg-white shadow-lg interactive-card process-card" data-index="1">
+                    <i class="fas fa-vials text-4xl mb-4"></i>
+                    <h4 class="text-xl font-semibold mb-2">Test Planning</h4>
+                    <p>Define strategies, tools & timelines.</p>
+                </div>
+
+                <div class="p-6 bg-white shadow-lg interactive-card process-card" data-index="2">
+                    <i class="fas fa-bezier-curve text-4xl mb-4"></i>
+                    <h4 class="text-xl font-semibold mb-2">Execution</h4>
+                    <p>Run test cases & automation scripts.</p>
+                </div>
+
+                <div class="p-6 bg-white shadow-lg interactive-card process-card" data-index="3">
+                    <i class="fas fa-chart-line text-4xl mb-4"></i>
+                    <h4 class="text-xl font-semibold mb-2">Reporting</h4>
+                    <p>Analyze defects & ensure closure.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="secondary-cta-section">
+        <img src="../Images/testing.jpg" alt="Ensure Excellence with Software Testing Services"
+            class="background-image">
+
+        <div class="secondary-overlay"></div>
+
+        <div class="secondary-cta-content">
+            <h2 style="color: aqua;" class="secondary-cta-heading">
+                Ensure Excellence with Software Testing Services
+            </h2>
+            <b>
+                <p class="text-lg font-light max-w-4xl mx-auto mb-4">
+                    Quality isn’t optional—it’s essential. With Guru Software Solution, our expert software testing
+                    ensures
+                    your
+                    applications are reliable, secure, and performance-driven—delivering a flawless user experience and
+                    boosting
+                    customer confidence in every click.
+                </p>
+            </b>
+        </div>
+    </section>
+
+    <!-- ✅ Software Testing JavaScript -->
+    <script>
+        function animateCounter(targetId, endValue, duration) {
+            let start = 0;
+            const element = document.getElementById(targetId);
+            const increment = Math.ceil(endValue / (duration / 20));
+
+            const timer = setInterval(() => {
+                start += increment;
+                if (start >= endValue) {
+                    element.textContent = endValue + "+";
+                    clearInterval(timer);
+                } else {
+                    element.textContent = start + "+";
+                }
+            }, 20);
+        }
+
+        // ✅ Process Cards Active State Click
+        function processCardClicks() {
+            const cards = document.querySelectorAll(".process-card");
+            cards.forEach(card => {
+                card.addEventListener("click", function () {
+                    cards.forEach(c => c.classList.remove("active"));
+                    this.classList.add("active");
+                });
+            });
+        }
+
+        window.onload = () => {
+            processCardClicks();
+            animateCounter("client-count", 470, 2000);
+        };
+    </script>
+
+</body>
+
+</html>

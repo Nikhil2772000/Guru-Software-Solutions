@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Guru Software Solution</title>
+
+    <!-- Load Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- 1. Custom Tailwind Configuration (CORRECTLY PLACED IN A SCRIPT TAG) -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        // Defined custom red for branding
+                        'primary-red': '#AD1E2C',
+                        'dark-gray': '#1F2937',
+                    },
+                    fontFamily: {
+                        // Set Inter as the primary font
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+
+    <!-- Load Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Load Inter font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-red: #e90d3d;
+            --primary-red-dark: #3f0815;
+            --light-red: #ffb6c1;
+            --light-bg: #f5e9eb;
+            --white: #ffe6e6;
+            --text-dark: #1a1a1a;
+        }
+
+        /* ================================================================
+   GLOBAL
+================================================================ */
+        body {
+            background: #f8fafc;
+            line-height: 1.6;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            margin: 0;
+            color: var(--text-dark);
+        }
+
+        /* ================================================================
+   SKILL BAR ANIMATION
+================================================================ */
+        .bar-fill {
+            width: 0;
+            transition: width 1.5s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        /* ================================================================
+   ABOUT BANNER (WITH OVERLAY)
+================================================================ */
+        .about-banner {
+            position: relative;
+            text-align: center;
+            color: #fff;
+
+            /* 🔥 Correct image path (remove escape slash) */
+            background-image: url('./Images/about us.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+
+            padding: 110px 20px;
+            background-color: #A3203C;
+        }
+
+        .about-banner::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.45);
+            z-index: 1;
+        }
+
+        .about-banner * {
+            position: relative;
+            z-index: 2;
+        }
+
+        .about-banner h1 {
+            font-size: 3rem;
+            font-weight: 800;
+        }
+
+        .about-banner p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            .about-banner {
+                padding: 80px 15px;
+            }
+
+            .about-banner h1 {
+                font-size: 2.2rem;
+            }
+
+            .about-banner p {
+                font-size: 1rem;
+            }
+        }
+
+        /* ================================================================
+   WHY US SECTION
+================================================================ */
+        .why-us-section {
+            padding: 90px 0;
+            background: #ebe0e0;
+        }
+
+        /* Cards Grid */
+        .why-us-grid {
+            display: flex;
+            gap: 32px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* CARD BASE */
+        .why-us-card {
+            position: relative;
+            flex: 1 1 calc(33.333% - 32px);
+            min-height: 360px;
+            border-radius: 18px;
+
+            overflow: hidden;
+            background: #fff;
+
+            box-shadow: 0 10px 32px rgba(0, 0, 0, 0.10);
+            cursor: pointer;
+
+            transition: transform .35s ease, box-shadow .35s ease;
+        }
+
+        .why-us-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, .20);
+        }
+
+        /* Card Image */
+        .why-us-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+
+            position: absolute;
+            inset: 0;
+
+            transition: transform .55s ease;
+        }
+
+        .why-us-card:hover img {
+            transform: scale(1.08);
+        }
+
+        /* ================================================================
+   CARD OVERLAY
+================================================================ */
+        .why-us-card-overlay {
+            position: absolute;
+            inset: 0;
+            padding: 30px;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+
+            background: linear-gradient(180deg,
+                    rgba(0, 59, 122, 0),
+                    rgba(0, 59, 122, 0.95));
+
+            opacity: 0;
+            transform: translateY(100%);
+
+            transition: opacity .45s ease, transform .45s ease;
+        }
+
+        .why-us-card:hover .why-us-card-overlay {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Show 3rd card overlay by default (Desktop only) */
+        @media (min-width: 769px) {
+            .why-us-card:nth-child(3) .why-us-card-overlay {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .why-us-card-overlay h3 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 8px;
+        }
+
+        .why-us-card-overlay p {
+            font-size: 1rem;
+            color: #f9f9f9;
+            line-height: 1.5;
+        }
+
+        /* ================================================================
+   RESPONSIVE
+================================================================ */
+
+        /* Tablet */
+        @media (max-width: 992px) {
+            .why-us-card {
+                flex: 1 1 calc(50% - 32px);
+                min-height: 310px;
+            }
+        }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            .why-us-card {
+                flex: 1 1 100%;
+                min-height: 280px;
+            }
+
+            /* Remove forced 3rd overlay on mobile */
+            .why-us-card:nth-child(3) .why-us-card-overlay {
+                opacity: 0;
+                transform: translateY(100%);
+            }
+        }
+
+        /* Small Devices */
+        @media (max-width: 480px) {
+            .why-us-card {
+                min-height: 240px;
+            }
+        }
+
+        /* ================================================================
+   LOGO
+================================================================ */
+        .logo img {
+            height: 55px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        /* ================================================================
+   NAVBAR MAIN STYLE
+================================================================ */
+        .navbar-content {
+            background: #ddd3d3;
+            padding: 12px 18px;
+            border-bottom: 1px solid #dcd8ec;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: 0.3s ease;
+        }
+
+        /* Scroll Shadow */
+        .navbar-scrolled {
+            box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.10);
+        }
+
+        /* Desktop menu links */
+        .nav-menu a,
+        .nav-menu ul li a {
+            color: #332f2f;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: 0.25s ease;
+            padding: 10px 14px;
+            display: inline-block;
+        }
+
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            color: var(--primary-red);
+        }
+
+        /* Get A Quote Button */
+        .quote-btn {
+            background: var(--primary-red);
+            padding: 10px 22px;
+            border-radius: 25px;
+            color: #fff !important;
+            font-weight: 600;
+            transition: 0.3s ease;
+        }
+
+        .quote-btn:hover {
+            background: var(--primary-red-dark);
+            transform: translateY(-2px);
+        }
+
+        /* ================================================================
+   DESKTOP DROPDOWN
+================================================================ */
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            min-width: 220px;
+            padding: 8px 0;
+            background: #fafafa;
+            border-radius: 8px;
+            border-top: 3px solid var(--primary-red);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .dropdown-menu li a {
+            padding: 10px 16px;
+            display: block;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .dropdown-menu li a:hover {
+            background: #f7dada;
+            color: var(--primary-red);
+        }
+
+        /* Desktop hover dropdown */
+        @media (min-width: 1025px) {
+            .dropdown:hover .dropdown-menu {
+                display: block;
+                animation: slideDown 0.25s ease;
+            }
+        }
+
+        /* Slide-down animation */
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-6px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ================================================================
+   MOBILE MENU
+================================================================ */
+        .mobile-toggle {
+            font-size: 32px;
+            background: none;
+            border: none;
+            color: #333;
+            cursor: pointer;
+        }
+
+        /* Mobile Panel */
+        #mobile-menu-panel {
+            width: 280px;
+            background: #fff;
+            height: 100vh;
+            padding: 20px;
+            overflow-y: auto;
+            box-shadow: 2px 0 12px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Mobile Header */
+        .mobile-header {
+            padding: 16px 0;
+            border-bottom: 1px solid #e6e6e6;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Mobile links */
+        .mobile-menu-links a {
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+            padding: 12px 0;
+            display: block;
+        }
+
+        /* Mobile Dropdown Toggle */
+        .mobile-dropdown-toggle {
+            font-size: 16px;
+            font-weight: 600;
+            padding: 14px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        /* Mobile dropdown list */
+        .mobile-dropdown {
+            display: none;
+            flex-direction: column;
+            padding-left: 18px;
+            margin-top: 6px;
+        }
+
+        .mobile-dropdown.show {
+            display: flex !important;
+        }
+
+        .mobile-dropdown li a {
+            font-size: 15px;
+            padding: 10px 0;
+        }
+
+        /* Mobile CTA Button */
+        .mobile-cta {
+            background: var(--primary-red);
+            padding: 14px;
+            margin-top: 20px;
+            text-align: center;
+            color: #fff;
+            font-weight: 600;
+            border-radius: 30px;
+        }
+
+        /* Hide desktop nav on mobile */
+        @media (max-width: 1024px) {
+            .nav-menu {
+                display: none !important;
+            }
+        }
+    </style>
+
+
+</head>
+
+<body class="font-sans text-dark-gray antialiased bg-gray-50">
+
+
+    <nav class="navbar-content sticky top-0 z-50 bg-white">
+        <div class="container mx-auto px-4 flex justify-between items-center py-4 max-w-7xl">
+
+            <a href="index.html" class="logo flex items-center">
+                <img src="./Images/logo.png" alt="GSS Logo" class="h-10 w-auto">
+            </a>
+
+            <div class="hidden lg:flex items-center space-x-8">
+                <ul class="flex items-center space-x-8 font-semibold">
+                    <li><a href="index.html" class="text-primary-red">Home</a></li>
+                    <li><a href="about.html" class="hover:text-primary-red">About</a></li>
+
+                    <li class="dropdown relative group">
+                        <button class="hover:text-primary-red flex items-center cursor-pointer">
+                            Services <i class="fas fa-angle-down ml-1 text-sm"></i>
+                        </button>
+                        <ul
+                            class="dropdown-menu absolute left-0 bg-white shadow-md rounded mt-2 w-56 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition">
+                            <li><a href="Services/mobileapp.html" class="block px-4 py-2 hover:bg-gray-100">Mobile App
+                                    Development</a></li>
+                            <li><a href="Services/webdevelopment.html" class="block px-4 py-2 hover:bg-gray-100">Web
+                                    Development</a></li>
+                            <li><a href="Services/dataanalytics.html" class="block px-4 py-2 hover:bg-gray-100">Data
+                                    Analytics</a></li>
+                            <li><a href="Services/seo.html" class="block px-4 py-2 hover:bg-gray-100">SEO</a></li>
+                            <li><a href="Services/cloudservices.html" class="block px-4 py-2 hover:bg-gray-100">Cloud
+                                    Services</a></li>
+                            <li><a href="Services/itconsulting.html" class="block px-4 py-2 hover:bg-gray-100">IT
+                                    Consulting</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="dropdown relative group">
+                        <button class="hover:text-primary-red flex items-center cursor-pointer">
+                            Courses <i class="fas fa-angle-down ml-1 text-sm"></i>
+                        </button>
+                        <ul
+                            class="dropdown-menu absolute left-0 bg-white shadow-md rounded mt-2 w-56 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition">
+                            <li><a href="Course/advancejava.html" class="block px-4 py-2 hover:bg-gray-100">
+                                    Java Developer</a></li>
+                            <li><a href="Course/datascience.html" class="block px-4 py-2 hover:bg-gray-100">Data
+                                    Science Developer</a></li>
+                            <li><a href="Course/android.html" class="block px-4 py-2 hover:bg-gray-100">Android
+                                    Developer</a></li>
+                            <li><a href="Course/fullstack.html" class="block px-4 py-2 hover:bg-gray-100">Full Stack
+                                    Developer</a>
+                            </li>
+                            <li><a href="Course/python.html" class="block px-4 py-2 hover:bg-gray-100">Python
+                                    Developer</a></li>
+                            <li><a href="Course/frontend.html" class="block px-4 py-2 hover:bg-gray-100">UI
+                                    Developer</a></li>
+                            <li><a href="Course/softwaretesting.html" class="block px-4 py-2 hover:bg-gray-100">Software
+                                    Testing</a></li>
+                            <li><a href="Course/OpenAI.html" class="block px-4 py-2 hover:bg-gray-100">OpenAI
+                                    Developer</a></li>
+                        </ul>
+                    </li>
+
+                    <li><a href="career.html" class="hover:text-primary-red">Career</a></li>
+                    <li><a href="contact.html" class="hover:text-primary-red">Contact</a></li>
+                </ul>
+
+                <a href="contact.html"
+                    class="quote-btn bg-primary-red text-white px-5 py-2 rounded font-bold whitespace-nowrap">
+                    Get A Quote
+                </a>
+            </div>
+
+
+
+            <!-- =======================
+MOBILE MENU BUTTON (Right Side)
+=========================== -->
+            <div class="mobile-menu-right lg:hidden">
+                <button id="menu-toggle" class="mobile-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+
+            <!-- =======================
+MOBILE MENU PANEL
+=========================== -->
+            <div id="mobile-menu-panel" class="fixed top-0 left-0 h-full w-64 bg-white shadow-2xl transform -translate-x-full
+           transition-transform duration-300 ease-in-out z-50 lg:hidden">
+
+                <!-- Header with Logo + Close -->
+                <div class="mobile-header flex items-center justify-between p-4 border-b">
+                    <a href="index.html" class="logo flex items-center">
+                        <img src="./Images/logo.png" alt="GSS Logo" class="logo-img">
+                    </a>
+
+                    <button id="close-menu" class="text-gray-800 text-2xl hover:text-red-600 focus:outline-none">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+
+                <!-- MOBILE LINKS WRAPPER -->
+                <div class="p-4 flex flex-col font-semibold space-y-4 text-left overflow-y-auto"
+                    style="height: calc(100% - 8rem);">
+
+                    <a href="index.html" class="block hover:text-red-600">Home</a>
+                    <a href="about.html" class="block hover:text-red-600">About</a>
+
+                    <!-- Services Dropdown -->
+                    <div>
+                        <button
+                            class="mobile-dropdown-toggle flex justify-between items-center w-full py-2 hover:text-red-600">
+                            Services
+                            <i class="fas fa-angle-down text-sm transition-transform duration-300"></i>
+                        </button>
+
+                        <ul class="mobile-dropdown hidden pl-4 space-y-2 text-gray-600 text-sm border-l ml-2">
+                            <li><a href="Services/mobileapp.html">Mobile App Development</a></li>
+                            <li><a href="Services/webdevelopment.html">Web Development</a></li>
+                            <li><a href="Services/dataanalytics.html">Data Analytics</a></li>
+                            <li><a href="Services/seo.html">SEO</a></li>
+                            <li><a href="Services/cloudservices.html">Cloud Services</a></li>
+                            <li><a href="Services/itconsulting.html">IT Consulting</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Courses Dropdown -->
+                    <div>
+                        <button
+                            class="mobile-dropdown-toggle flex justify-between items-center w-full py-2 hover:text-red-600">
+                            Courses
+                            <i class="fas fa-angle-down text-sm transition-transform duration-300"></i>
+                        </button>
+
+                        <ul class="mobile-dropdown hidden pl-4 space-y-2 text-gray-600 text-sm border-l ml-2">
+                            <li><a href="Course/advancejava.html">Java Developer</a></li>
+                            <li><a href="Course/datascience.html">Data Science Developer</a></li>
+                            <li><a href="Course/android.html">Android Developer</a></li>
+                            <li><a href="Course/fullstack.html">Full Stack Developer</a></li>
+                            <li><a href="Course/python.html">Python Developer</a></li>
+                            <li><a href="Course/frontend.html">UI Developer</a></li>
+                            <li><a href="Course/softwaretesting.html">Software Testing</a></li>
+                            <li><a href="Course/OpenAI.html">OpenAI Developer</a></li>
+                        </ul>
+                    </div>
+                    <a href="career.html" class="block hover:text-red-600">Career</a>
+                    <a href="contact.html" class="block hover:text-red-600">Contact</a>
+                </div>
+
+                <!-- BOTTOM CTA -->
+                <div class="p-4 absolute bottom-0 w-full bg-red-600">
+                    <a href="contact.html" class="quote-btn text-white text-center block w-full py-2 font-semibold">
+                        Get A Quote
+                    </a>
+                </div>
+            </div>
+    </nav>
+
+    <main>
+
+
+        <!-- About Hero Section -->
+        <section class="about-banner py-20 md:py-32 text-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight">ABOUT US</h1>
+                <p class="mt-4 text-lg opacity-80">Building innovation, empowering your digital future.</p>
+            </div>
+        </section>
+
+
+        <!-- Stats Section (Targeted by JS as 'stats-section') -->
+        <section class="stats-section py-16 bg-white shadow-lg">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+
+                <div class="p-4 flex flex-col items-center">
+                    <i class="fas fa-project-diagram text-4xl text-primary-red mb-3"></i>
+                    <!-- ID for JS counter target -->
+                    <p class="text-4xl font-extrabold text-dark-gray" id="stat-projects">0+</p>
+                    <p style="color: white;" class="text-sm uppercase tracking-wider text-gray-500">Successful Projects
+                    </p>
+                </div>
+
+                <div class="p-4 flex flex-col items-center">
+                    <i class="fas fa-smile text-4xl text-primary-red mb-3"></i>
+                    <!-- ID for JS counter target -->
+                    <p class="text-4xl font-extrabold text-dark-gray" id="stat-clients">0+</p>
+                    <p style="color: white;" class="text-sm uppercase tracking-wider text-gray-500">Happy Clients</p>
+                </div>
+
+                <div class="p-4 flex flex-col items-center">
+                    <i class="fas fa-tasks text-4xl text-primary-red mb-3"></i>
+                    <!-- ID for JS counter target -->
+                    <p class="text-4xl font-extrabold text-dark-gray" id="stat-tasks">0+</p>
+                    <p style="color: white;" class="text-sm uppercase tracking-wider text-gray-500">Tasks Completed</p>
+                </div>
+
+                <div class="p-4 flex flex-col items-center">
+                    <i class="fas fa-users text-4xl text-primary-red mb-3"></i>
+                    <!-- ID for JS counter target -->
+                    <p class="text-4xl font-extrabold text-dark-gray" id="stat-team">0+</p>
+                    <p style="color: white;" class="text-sm uppercase tracking-wider text-gray-500">Team Members</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Who We Are Section (Targeted by JS as 'who-we-are' - primarily for observation) -->
+        <section class="who-we-are py-20 md:py-28">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row gap-12 items-center">
+
+                    <!-- Text Content -->
+                    <div class="md:w-1/2">
+                        <p class="text-lg font-semibold text-primary-red uppercase tracking-wider">Who We Are</p>
+                        <h2 class="text-4xl md:text-5xl font-extrabold mt-2 leading-tight">Building Technology, Shaping
+                            Success.</h2>
+                        <p class="mt-6 text-gray-600 leading-relaxed">Guru Software Solution, we are dedicated to
+                            delivering high-quality IT services that empower businesses and individuals to thrive in the
+                            digital age. From web and mobile app development to software solutions, SEO, cloud services,
+                            and IT consulting, we combine innovation with expertise to create impactful results.</p>
+                        <p class="mt-4 text-gray-600 leading-relaxed">A client-first approach and 100+ trusted
+                            establishments already onboard, we focus on building reliable, scalable, and cost-effective
+                            solutions. Our mission is to not only enhance digital presence but also create long-term
+                            value through technology, creativity, and continuous support.</p>
+
+                        <a href="#"
+                            class="mt-8 inline-block bg-primary-red text-white py-3 px-8 rounded-full font-semibold hover:bg-red-700 transition duration-300 shadow-lg shadow-primary-red/50">All
+                            Services</a>
+                    </div>
+
+                    <!-- Image Content -->
+                    <div class="md:w-1/2 relative">
+                        <img src="./Images/about_img01.jpg" alt="Team working on project"
+                            class="main-image w-full h-auto rounded-xl shadow-2xl"
+                            onerror="this.onerror=null;this.src='https://placehold.co/800x600/AD1E2C/white?text=Placeholder+Image'">
+
+                        <div
+                            class="absolute -bottom-6 -left-6 bg-white p-6 rounded-xl shadow-2xl min-w-[200px] text-center border-t-4 border-primary-red hidden sm:block">
+                            <p class="text-4xl font-bold text-primary-red" id="stat-worldwide">0</p>
+                            <span class="text-sm text-gray-600 uppercase tracking-wider">Worldwide Clients</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How We Do (Skills) Section (Targeted by JS as 'how-we-do') -->
+        <section class="how-we-do py-20 md:py-28 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row-reverse gap-12 items-center">
+
+                    <!-- Text Content (Skills/Progress Bars) -->
+                    <div class="md:w-1/2">
+                        <p class="text-lg font-semibold text-primary-red uppercase tracking-wider">Skills</p>
+                        <h2 class="text-4xl md:text-5xl font-extrabold mt-2 leading-tight">How We Do</h2>
+                        <p style="color: white;" class="mt-6 text-gray-600 leading-relaxed">We combine technical
+                            expertise, creative thinking, and industry knowledge to deliver innovative solutions. By
+                            leveraging the latest tools, agile methods, and best practices, we ensure every project is
+                            efficient, secure, and tailored to client needs.</p>
+
+                        <div class="mt-8 space-y-4">
+                            <!-- Skill Bar: HTML & CSS (95%) -->
+                            <div class="skill-bar-item">
+                                <p class="flex justify-between text-sm font-medium"><span>HTML & CSS</span><span
+                                        class="text-primary-red">95%</span></p>
+                                <div class="bar-container bg-gray-200 h-2 rounded-full overflow-hidden">
+                                    <!-- data-width used by JS to animate -->
+                                    <div class="bar-fill h-full rounded-full bg-primary-red" data-width="95"></div>
+                                </div>
+                            </div>
+
+                            <!-- Skill Bar: PHP & MySQL (75%) -->
+                            <div class="skill-bar-item">
+                                <p class="flex justify-between text-sm font-medium"><span>PHP & MySQL</span><span
+                                        class="text-primary-red">75%</span></p>
+                                <div class="bar-container bg-gray-200 h-2 rounded-full overflow-hidden">
+                                    <!-- data-width used by JS to animate -->
+                                    <div class="bar-fill h-full rounded-full bg-primary-red" data-width="75"></div>
+                                </div>
+                            </div>
+
+                            <!-- Skill Bar: SEO (80%) -->
+                            <div class="skill-bar-item">
+                                <p class="flex justify-between text-sm font-medium"><span>SEO</span><span
+                                        class="text-primary-red">80%</span></p>
+                                <div class="bar-container bg-gray-200 h-2 rounded-full overflow-hidden">
+                                    <!-- data-width used by JS to animate -->
+                                    <div class="bar-fill h-full rounded-full bg-primary-red" data-width="80"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Image Box -->
+                    <div class="md:w-1/2">
+                        <img src="./Images/Team Work.webp" alt="Team collaboration"
+                            class="responsive-img w-full h-auto rounded-xl shadow-2xl"
+                            onerror="this.onerror=null;this.src='https://placehold.co/800x600/1F2937/white?text=Placeholder+Image'">
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Us Section (With Overlays) -->
+        <section class="py-20 md:py-28 bg-gray-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <p class="text-lg font-semibold text-primary-red uppercase tracking-wider">Why Us</p>
+                <h2 class="text-4xl md:text-5xl font-extrabold mt-2 leading-tight">
+                    Your Trusted Partner In Digital Transformation
+                </h2>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 grid grid-cols-1 md:grid-cols-3 gap-8">
+
+                <!-- Card 1: Good Performance -->
+                <div class="why-us-card h-80">
+                    <img src="./Images/two-business-women-in-the-office-working.png" alt="High Performance"
+                        onerror="this.onerror=null;this.src='https://placehold.co/800x600/8B0000/white?text=High+Performance'">
+
+                    <div class="why-us-card-overlay">
+                        <i class="fas fa-thumbs-up text-4xl text-white mb-3"></i>
+                        <h3 style="color: black;" class="text-2xl font-bold text-white mb-2">Good Performance</h3>
+                        <p class="text-sm text-gray-200 text-center">Our solutions are optimized to deliver smooth
+                            functionality, ensuring speed, stability, and efficiency for every user experience.</p>
+                    </div>
+                </div>
+
+                <!-- Card 2: Highly Secure -->
+                <div class="why-us-card h-80">
+                    <img src="./Images/office-work-with-diverse-coworkers.png" alt="Highly Secure"
+                        onerror="this.onerror=null;this.src='https://placehold.co/800x600/A52A2A/white?text=Security+Team'">
+
+                    <div class="why-us-card-overlay">
+                        <i class="fas fa-shield-alt text-4xl text-white mb-3"></i>
+                        <h3 style="color: black;" class="text-2xl font-bold text-white mb-2">Highly Secure</h3>
+                        <p class="text-sm text-gray-200 text-center">We implement advanced security practices and robust
+                            frameworks to safeguard your data and protect your business from digital threats.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+
+
+    </main>
+    <!--About Javascript-->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const numElement = document.getElementById("stat-worldwide");
+            const target = 470; // ✅ CHANGE count here
+            const duration = 2000; // 2 seconds animation
+            let start = 0;
+            const increment = target / (duration / 50);
+
+            const updateCounter = () => {
+                start += increment;
+                if (start < target) {
+                    numElement.textContent = Math.floor(start);
+                    setTimeout(updateCounter, 50);
+                } else {
+                    numElement.textContent = target;
+                }
+            };
+
+            updateCounter();
+        });
+    </script>
+
+    <script>
+        // --- JavaScript for Animation: Skill bar fill and counter animations on scroll ---
+
+        // Function to animate the skill bars by setting their width based on data-width attribute
+        function animateSkillBars() {
+            const skillBars = document.querySelectorAll('.bar-fill');
+            skillBars.forEach(bar => {
+                // Read the target width percentage from the HTML data attribute
+                const finalWidth = bar.getAttribute('data-width');
+                // Set the style attribute to trigger the CSS transition defined in the <style> block
+                bar.style.width = finalWidth + '%';
+            });
+        }
+
+        // Function to animate a single numeric value (used for the stats section)
+        function animateValue(obj, start, end, duration) {
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                // Update the innerHTML with the interpolated value, rounded down, and appended with "+"
+                obj.innerHTML = Math.floor(progress * (end - start) + start) + "+";
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        // Configuration for the counter stats (ID, final value, and duration in ms)
+        const statData = [
+            { id: 'stat-projects', end: 200, duration: 2000 },
+            { id: 'stat-clients', end: 150, duration: 2000 },
+            { id: 'stat-tasks', end: 20000, duration: 3000 },
+            { id: 'stat-team', end: 78, duration: 2500 }, // Changed 780 to 78 for realism, adjust as needed
+            // Added Worldwide Clients counter from the Who We Are section
+            { id: 'stat-worldwide', end: 45, duration: 2200 }, // New stat
+        ];
+
+        // --- Intersection Observer Setup ---
+
+        // Get references to the sections that need animation
+        const statsSection = document.querySelector('.stats-section');
+        const howWeDoSection = document.querySelector('.how-we-do');
+        // Get the container for the secondary stat in 'Who We Are' section
+        const worldwideStatContainer = document.getElementById('stat-worldwide-container');
+
+
+        const observerOptions = {
+            root: null, // relative to the viewport
+            rootMargin: '0px',
+            threshold: 0.2 // Trigger when 20% of the element is visible
+        };
+
+        // Initialize the observer
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+
+                    // Check if the 'How We Do' section is intersecting (for skill bars)
+                    if (entry.target === howWeDoSection) {
+                        animateSkillBars();
+                        // Stop observing after the animation has run once
+                        observer.unobserve(howWeDoSection);
+                    }
+
+                    // Check if the 'Stats' section is intersecting (for main counters)
+                    if (entry.target === statsSection) {
+                        // Filter statData to only include the main stats
+                        const mainStats = statData.filter(item => item.id !== 'stat-worldwide');
+                        mainStats.forEach(item => {
+                            const obj = document.getElementById(item.id);
+                            if (obj) {
+                                animateValue(obj, 0, item.end, item.duration);
+                            }
+                        });
+                        // Stop observing after the animation has run once
+                        observer.unobserve(statsSection);
+                    }
+
+                    // Check if the secondary stat container is intersecting
+                    if (entry.target === worldwideStatContainer) {
+                        const worldwideStat = statData.find(item => item.id === 'stat-worldwide');
+                        const obj = document.getElementById(worldwideStat.id);
+                        if (obj) {
+                            animateValue(obj, 0, worldwideStat.end, worldwideStat.duration);
+                        }
+                        observer.unobserve(worldwideStatContainer);
+                    }
+                }
+            });
+        }, observerOptions);
+
+        // Start observing the relevant sections if they exist in the DOM
+        if (statsSection) {
+            observer.observe(statsSection);
+        }
+
+        if (howWeDoSection) {
+            observer.observe(howWeDoSection);
+        }
+
+        // Start observing the Worldwide Clients stat
+        if (worldwideStatContainer) {
+            observer.observe(worldwideStatContainer);
+        }
+
+
+        // Mobile click handler for Why Us cards (to toggle overlay)
+        document.querySelectorAll('.why-us-card').forEach(card => {
+            card.addEventListener('click', () => {
+                if (window.innerWidth < 769) { // Using 769px to match CSS media query (min-width: 769px)
+                    // Remove 'active' class from all other cards
+                    document.querySelectorAll('.why-us-card').forEach(c => {
+                        if (c !== card) c.classList.remove('active');
+                    });
+                    // Toggle 'active' class on the clicked card
+                    card.classList.toggle('active');
+                }
+            });
+        });
+
+
+    </script>
+
+    <!--Navbar Javascript-->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            const menuPanel = document.getElementById('mobile-menu-panel');
+            const menuToggle = document.getElementById('menu-toggle');
+            const closeMenu = document.getElementById('close-menu');
+            const body = document.body;
+
+            const OPEN_CLASS = 'translate-x-0';
+            const CLOSED_CLASS = '-translate-x-full';
+            const OVERFLOW_CLASS = 'menu-open-body';
+
+            function toggleMenu(isOpen) {
+                if (isOpen) {
+                    menuPanel.style.transform = "translateX(0)";
+                    body.classList.add(OVERFLOW_CLASS);
+                } else {
+                    menuPanel.style.transform = "translateX(-100%)";
+                    body.classList.remove(OVERFLOW_CLASS);
+                }
+            }
+
+            menuToggle.addEventListener('click', () => toggleMenu(true));
+            closeMenu.addEventListener('click', () => toggleMenu(false));
+
+            /* Dropdown Toggles */
+            document.querySelectorAll('.mobile-dropdown-toggle').forEach(toggle => {
+                toggle.addEventListener('click', () => {
+                    const content = toggle.parentElement.querySelector('.mobile-dropdown');
+                    const icon = toggle.querySelector('i');
+
+                    content.style.display = content.style.display === 'flex' ? 'none' : 'flex';
+                    icon.style.transform = content.style.display === 'flex' ? 'rotate(180deg)' : 'rotate(0deg)';
+                });
+            });
+
+        });
+    </script>
+</body>
+
+</html>

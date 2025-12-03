@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEO - Search Engine Optimization - Guru Software Solution</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        /* --- BRAND COLORS (Deep Red/Maroon) --- */
+        :root {
+              --brand-red: #ec0e0e;
+            --brand-color: #0be416;
+            --brand-text: #114ea3;
+            --brand-white: #ffffff;
+            --brand-light-gray: #f8fafc;
+        }
+
+        body {
+            background: var(--brand-light-gray);
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* 1. Hero Banner */
+        .hero-banner {
+            background-color: var(--brand-color);
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            height: 400px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            /* Placeholder for the background image */
+            background-image: url('../Images/seo.png');
+        }
+
+        /* 2. About Section */
+        .about-section {
+            padding: 80px 0;
+            background-color: var(--brand-white);
+        }
+
+        /* The 470+ Clients Card */
+        .client-count-card {
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            z-index: 10;
+            background-color: var(--brand-color);
+            color: var(--brand-white);
+            padding: 20px 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+            text-align: center;
+            min-width: 150px;
+        }
+
+        /* Image area */
+        .about-image-grid {
+            position: relative;
+            height: 400px;
+            width: 100%;
+            overflow: visible;
+        }
+
+        .img-main {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            z-index: 1;
+        }
+
+        /* Data Analytics Background (Left side of SEO Essential card) */
+        .data-analytics-bg {
+            /* Placeholder for the dark, graph-filled background */
+            background-image: url('../Images/seo\ ui.jpeg');
+            background-size: cover;
+            background-color: var(--brand-color);
+            position: relative;
+            padding: 100px 0;
+            background-position: center;
+            width: 100%;
+            height: 100%;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Image container for this section */
+        .data-analytics-image-container {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            height: 450px;
+            width: 100%;
+            z-index: 1;
+        }
+
+        /* Custom card for 'Why SEO is Essential' */
+        .seo-essential-card {
+            position: relative;
+            z-index: 10;
+            background-color: var(--brand-white);
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            max-width: 550px;
+            width: 100%;
+        }
+
+        .seo-essential-card ul li {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 10px;
+        }
+
+        .seo-essential-card ul li::before {
+            content: '\2022';
+            /* Bullet point character */
+            color: var(--brand-color);
+            font-weight: bold;
+            display: inline-block;
+            width: 1em;
+            margin-left: -1em;
+        }
+
+
+        /* 3. Our Services Icons */
+        .service-card {
+            background-color: var(--brand-white);
+            border-radius: 10px;
+            padding: 30px 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 2px solid transparent;
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .service-icon-box {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            width: 80px;
+            height: 80px;
+            background-color: transparent;
+            border: 2px solid var(--brand-color);
+            border-radius: 15px;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .service-icon-box i {
+            font-size: 36px;
+            color: var(--brand-color);
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover .service-icon-box {
+            background-color: var(--brand-color);
+        }
+
+        .service-card:hover .service-icon-box i {
+            color: var(--brand-white);
+        }
+
+        /* 4. Why Choose Us Card */
+        .choose-us-card {
+            background-color: var(--brand-white);
+            padding: 30px;
+            border-radius: 10px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        /* Custom styles for line-art icons */
+        .icon-line-art {
+            color: var(--brand-color);
+            font-size: 50px;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        /* 5. Secondary CTA Section */
+        .secondary-cta-section {
+            position: relative;
+            padding: 80px 0;
+            text-align: center;
+            overflow: hidden;
+            background-color: var(--brand-color);
+            /* Placeholder for the red background with pattern */
+            background-image: url('../Images/seo.png');
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="hero-banner">
+        <h1 class="relative text-4xl md:text-5xl font-extrabold text-white tracking-wider z-10">
+            Search Engine Optimization (SEO)
+        </h1>
+    </div>
+
+    <section class="about-section">
+        <div class="container mx-auto px-4 flex flex-col lg:flex-row items-center justify-between">
+
+
+            <div class="lg:w-1/2 relative mb-16 lg:mb-0">
+                <div class="relative about-image-grid shadow-xl rounded-lg overflow-hidden">
+                    <img src="../Images/seo-optimization-banner_33099-1690.avif" alt="Cross-Platform App Visual"
+                        class="w-full h-full object-cover">
+
+
+                    <div class="client-count-card">
+                        <span id="client-count" class="text-4xl font-bold">0</span>
+                        <p class="text-sm">Worldwide Clients</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:w-1/2 lg:pl-16">
+                <p class="text-lg font-semibold mb-2" style="color: var(--brand-red);">About</p>
+                <h2 class="text-2xl font-semibold mb-2 text-gray-800" style="color: var(--brand-color);"> Search Engine
+                    Optimization (SEO)
+                </h2>
+                <h3 class="text-4xl font-bold mb-6 text-gray-900 leading-tight">Boost Your Visibility, Drive Real
+                    Results</h3>
+                <p class="mb-4 text-gray-600">
+                    In today’s digital-first world, online visibility is essential for business success. At
+                    <strong class="text-red-700" style="color: var(--brand-red);">Guru Software Solution</strong>,
+                    our <strong>SEO Services</strong> help businesses rank higher, attract targeted organic traffic, and
+                    build a strong
+                    online presence that drives measurable growth. We ensure your brand reaches the right audience at
+                    the right time.
+                </p>
+
+                <p class="mb-4 text-gray-600">
+                    From startups to established enterprises, we create SEO strategies tailored to unique business
+                    goals. Whether it's
+                    <strong class="font-semibold text-gray-700">technical SEO, content optimization, keyword strategy,
+                        or performance
+                        improvements</strong>, our experts follow the latest Google guidelines and industry best
+                    practices. We deliver
+                    sustainable growth, long-term visibility, and a solid foundation for your digital success.
+                </p>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4 relative z-10 flex flex-col lg:flex-row items-center justify-between gap-12">
+
+            <div
+                class="lg:w-1/2 relative flex justify-center items-center data-analytics-image-container order-2 lg:order-1">
+                <div class="data-analytics-bg"></div>
+            </div>
+
+            <div class="lg:w-1/2 mx-auto lg:mx-0 order-1 lg:order-2">
+                <div class="seo-essential-card">
+                    <h3 class="text-3xl font-bold mb-6 text-gray-900">Why SEO is Essential</h3>
+                    <ul class="space-y-4 text-gray-700">
+                        <li>
+                            <p class="font-semibold text-lg text-gray-900">
+                                <strong style="color: var(--brand-color);">Higher Search Rankings</strong> – Get noticed
+                                on Google and other search engines.
+                            </p>
+                        </li>
+                        <li>
+                            <p class="font-semibold text-lg text-gray-900">
+                                <strong style="color: var(--brand-color);">Quality Traffic</strong> – Attract users
+                                who are actively searching for your services.
+                            </p>
+                        </li>
+                        <li>
+                            <p class="font-semibold text-lg text-gray-900">
+                                <strong style="color: var(--brand-color);">Better User Experience </strong> – Optimize
+                                for speed, responsiveness, and easy navigation.
+                            </p>
+                        </li>
+                        <li>
+                            <p class="font-semibold text-lg text-gray-900">
+                                <strong style="color: var(--brand-color);">Credibility & Trust</strong> – Strong
+                                rankings build authority in your industry.
+                            </p>
+                        </li>
+                        <li>
+                            <p class="font-semibold text-lg text-gray-900">
+                                <strong style="color: var(--brand-color);">Long-Term ROI</strong> – Sustainable traffic
+                                that keeps delivering results over time.
+                            </p>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-4xl font-bold mb-10 text-gray-900">Our SEO Services</h2>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+
+                <div class="service-card">
+                    <div class="service-icon-box mx-auto">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2 text-gray-900">On-Page SEO</h3>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon-box mx-auto">
+                        <i class="fas fa-desktop"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2 text-gray-900">Technical SEO</h3>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon-box mx-auto">
+                        <i class="fas fa-link"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2 text-gray-900">Off-Page SEO</h3>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon-box mx-auto">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2 text-gray-900">Local SEO</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4 text-center">
+            <p class="font-semibold mb-2" style="color: var(--brand-color);">Why Choose Us?</p>
+            <h2 class="text-4xl font-bold mb-10 text-gray-900 leading-snug">
+                Smarter SEO Strategies For <br><span style="color: var(--brand-color);">Lasting Growth</span>
+            </h2>
+
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+                <div class="choose-us-card">
+                    <i class="fas fa-chart-line icon-line-art"></i>
+                    <h3 class="text-xl font-semibold mb-3 text-gray-900">Proven Expertise</h3>
+                    <p class="text-gray-600 max-w-sm mx-auto">Our SEO specialists follow the latest trends and Google
+                        guidelines to deliver real results.</p>
+                </div>
+
+                <div class="choose-us-card">
+                    <i class="fas fa-bullseye icon-line-art"></i>
+                    <h3 class="text-xl font-semibold mb-3 text-gray-900">Custom Strategies</h3>
+                    <p class="text-gray-600 max-w-sm mx-auto">Tailored SEO plans designed for your business goals and
+                        target audience.</p>
+                </div>
+
+                <div class="choose-us-card">
+                    <i class="fas fa-clipboard-list icon-line-art"></i>
+                    <h3 class="text-xl font-semibold mb-3 text-gray-900">Transparent Reporting</h3>
+                    <p class="text-gray-600 max-w-sm mx-auto">Regular insights and progress tracking so you see the
+                        impact clearly.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="secondary-cta-section">
+        <div class="container mx-auto text-center relative z-10">
+
+            <h2 class="text-5xl font-extrabold text-white tracking-wide mb-4"> Smart SEO Solutions to Help You Rank
+                Higher and Grow Faster
+            </h2>
+
+            <b>
+                <p class="text-lg text-white max-w-4xl mx-auto mb-6">
+                    At Guru Software Solution, we help businesses dominate search results and stay ahead of the
+                    competition.
+                    With a perfect blend of technical expertise and creative strategies, we make sure your brand shines
+                    online and attracts the right audience.
+                </p>
+            </b>
+        </div>
+    </section>
+
+    <!--SEO Javascript-->
+    <script>
+        // === 1. Counter Animation Function ===
+        function startCounter(targetId, targetValue, duration) {
+            const element = document.getElementById(targetId);
+            if (!element) return;
+
+            let start = 0;
+            const frameRate = 16; // ~60fps
+            const step = Math.ceil(targetValue / (duration / frameRate));
+
+            const counter = setInterval(() => {
+                start += step;
+
+                if (start >= targetValue) {
+                    start = targetValue;
+                    clearInterval(counter);
+                }
+
+                element.textContent = start + '+';
+            }, frameRate);
+        }
+
+        // === 2. Initialize Counter using IntersectionObserver ===
+        document.addEventListener("DOMContentLoaded", () => {
+            const counterEl = document.getElementById('client-count');
+
+            // Find the closest counter card
+            const counterCard = counterEl ? counterEl.closest('.client-count-card') : null;
+
+            if (!counterCard) return;
+
+            // Observer
+            const observer = new IntersectionObserver((entries, observerItem) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        startCounter('client-count', 470, 2000); // 470+ in 2 seconds
+                        observerItem.unobserve(entry.target); // Only animate once
+                    }
+                });
+            }, {
+                threshold: 0.5 // Start when 50% visible
+            });
+
+            observer.observe(counterCard);
+        });
+    </script>
+
+</body>
+
+</html>

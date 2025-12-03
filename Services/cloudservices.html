@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloud Services - Guru Software Solution</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        /* ================================================================
+   🌟 BRAND COLORS (Deep Red/Maroon)
+================================================================ */
+        :root {
+           --brand-red: #ee0808;
+            --brand-color: #0be4ae;
+            --brand-text: #114ea3;
+            --brand-white: #ffffff;
+            --brand-light-gray: #f8fafc;
+        }
+
+        /* ================================================================
+   🌟 GLOBAL BODY
+================================================================ */
+        body {
+            background: var(--brand-white);
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* ================================================================
+   🌟 1. HERO BANNER
+================================================================ */
+        .hero-banner {
+            background-image: url('../Images/cloud.jpg');
+            background-size: cover;
+            background-position: center;
+            height: 400px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+
+        /* Optional dark overlay for better text visibility */
+        .hero-banner::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.35);
+            z-index: 1;
+        }
+
+        .hero-banner * {
+            z-index: 2;
+        }
+
+        /* ================================================================
+   🌟 2. ABOUT SECTION
+================================================================ */
+        .about-section {
+            padding: 80px 0;
+            background-color: var(--brand-light-gray);
+        }
+
+        .about-image-single-container {
+            position: relative;
+            height: 400px;
+            width: 100%;
+        }
+
+        .img-single-main {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Counter Card */
+        .client-count-card {
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            z-index: 10;
+            background-color: var(--brand-color);
+            color: var(--brand-white);
+            padding: 20px 30px;
+            border-radius: 10px;
+            min-width: 180px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+            text-align: center;
+        }
+
+        /* ================================================================
+   🌟 3. CAPABILITIES SECTION
+================================================================ */
+        .capabilities-section {
+            padding: 100px 0;
+            background-image: url('../Images/cloud ser.webp');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .capabilities-image-box {
+            width: 100%;
+            height: 450px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .capabilities-image-box img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .capabilities-content-box {
+            background-color: var(--brand-white);
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            max-width: 550px;
+        }
+
+        .capabilities-content-box ul li {
+            padding-left: 20px;
+            margin-bottom: 10px;
+            position: relative;
+        }
+
+        .capabilities-content-box ul li::before {
+            content: '\2022';
+            color: var(--brand-color);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        /* ================================================================
+   🌟 4. SERVICE CARDS
+================================================================ */
+        .service-card {
+            background-color: var(--brand-white);
+            border-radius: 10px;
+            padding: 30px 20px;
+            transition: 0.3s ease;
+            cursor: pointer;
+            min-height: 210px;
+            border: 2px solid transparent;
+            text-align: center;
+        }
+
+        .service-icon-box {
+            width: 80px;
+            height: 80px;
+            border: 2px solid var(--brand-color);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .service-icon-box i {
+            font-size: 36px;
+            color: var(--brand-color);
+        }
+
+        /* Hover effects */
+        .service-card:hover .service-icon-box {
+            background-color: var(--brand-color);
+        }
+
+        .service-card:hover .service-icon-box i {
+            color: var(--brand-white);
+        }
+
+        /* ================================================================
+   🌟 5. CHOOSE US CARD
+================================================================ */
+        .choose-us-card {
+            background-color: var(--brand-white);
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        .icon-line-art {
+            font-size: 60px;
+            color: var(--brand-color);
+        }
+
+        /* ================================================================
+   🌟 6. SECONDARY CTA SECTION
+================================================================ */
+        .secondary-cta-section {
+            padding: 80px 0;
+            text-align: center;
+            background-image: url('../Images/cloud.jpg');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        /* Overlay */
+        .secondary-cta-section::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+        }
+
+        .secondary-cta-section * {
+            z-index: 2;
+        }
+
+        /* ================================================================
+   🌟 MOBILE & TABLET RESPONSIVE FIXES
+================================================================ */
+        @media (max-width: 768px) {
+
+            /* HERO */
+            .hero-banner {
+                height: 280px;
+                padding: 20px;
+            }
+
+            /* ABOUT */
+            .about-section {
+                padding: 50px 0;
+            }
+
+            .about-image-single-container {
+                height: 260px;
+            }
+
+            .client-count-card {
+                top: -10px;
+                left: -10px;
+                padding: 15px 20px;
+                min-width: 140px;
+            }
+
+            /* CAPABILITIES */
+            .capabilities-section {
+                padding: 60px 20px;
+                text-align: center;
+            }
+
+            .capabilities-image-box {
+                height: 300px;
+                margin-bottom: 20px;
+            }
+
+            .capabilities-content-box {
+                padding: 25px;
+                max-width: 100%;
+            }
+
+            /* SERVICES */
+            .service-card {
+                padding: 22px;
+            }
+
+            /* CTA */
+            .secondary-cta-section {
+                padding: 50px 20px;
+            }
+        }
+
+        /* ================================================================
+   🌟 SMALL MOBILE (max-width: 480px)
+================================================================ */
+        @media (max-width: 480px) {
+
+            .hero-banner {
+                height: 240px;
+            }
+
+            .client-count-card {
+                min-width: 120px;
+                font-size: 14px;
+            }
+
+            .capabilities-image-box {
+                height: 240px;
+            }
+
+            .service-card {
+                padding: 18px;
+                min-height: 180px;
+            }
+
+            .icon-line-art {
+                font-size: 50px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="hero-banner">
+        <h1 class="relative text-4xl md:text-5xl font-extrabold text-white tracking-wider z-10 text-center">
+            Cloud Services
+        </h1>
+    </div>
+
+    <section class="about-section">
+        <div class="container mx-auto px-4 flex flex-col lg:flex-row items-center justify-between">
+
+            <div class="lg:w-1/2 relative mb-16 lg:mb-0">
+                <div class="relative about-image-grid shadow-xl rounded-lg overflow-hidden">
+                    <img src="../Images/cloud computing.png" alt="Cross-Platform App Visual"
+                        class="w-full h-full object-cover">
+
+                    <div class="client-count-card">
+                        <span id="client-count" class="text-4xl font-bold">0</span>
+                        <p class="text-sm">Worldwide Clients</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:w-1/2 lg:pl-16">
+                <p class="text-lg font-semibold mb-2" style="color: var(--brand-red);">About</p>
+                <h2 class="text-2xl font-semibold mb-2 text-gray-800" style="color: var(--brand-color);">Cloud Services
+                </h2>
+                <h3 class="text-4xl font-bold mb-6 text-gray-900 leading-tight">Empowering Businesses With Scalable
+                    Cloud
+                    Solutions</h3>
+                <p class="mb-4 text-gray-600"> The future of IT lies in the cloud, and at <strong class="text-red-700"
+                        style="color: var(--brand-red);">Guru Software Solution</strong>, we empower businesses to
+                    harness its full potential. Our <strong>Cloud Services</strong> deliver secure, scalable, and
+                    cost-efficient solutions that streamline operations, enhance collaboration, and drive digital
+                    transformation. </p>
+                <p class="mb-4 text-gray-600"> From startups to large-scale enterprises, we create cloud strategies
+                    tailored to unique business needs. Whether it's <strong class="font-semibold text-gray-700">cloud
+                        migration, deployment, or managed services</strong>, our experts ensure seamless adoption, high
+                    performance, and minimal disruption throughout your cloud journey. </p>
+            </div>
+
+        </div>
+    </section>
+
+
+
+
+
+
+
+    <section class="capabilities-section relative overflow-hidden">
+        <div class="container mx-auto px-4 relative z-10 flex flex-col lg:flex-row items-center justify-between gap-12">
+
+            <div class="lg:w-1/2 order-2 lg:order-1 flex justify-center">
+                <div class="capabilities-image-box">
+                </div>
+            </div>
+
+            <div class="lg:w-1/2 order-1 lg:order-2">
+                <div class="capabilities-content-box">
+                    <h3 class="text-3xl font-bold mb-6 text-gray-900">Why Cloud Services Matter</h3>
+                    <ul class="space-y-4 text-gray-700">
+                        <li>
+                            <p class="font-semibold text-lg text-gray-900"><strong
+                                    style="color: var(--brand-color);">Scalability</strong> – Scale your infrastructure
+                                up or down as your business grows.</p>
+                        </li>
+                        <li>
+                            <p class="font-semibold text-lg text-gray-900"><strong
+                                    style="color: var(--brand-color);">Cost Efficiency</strong> – Reduce IT costs with
+                                pay-as-you-go models.</p>
+                        </li>
+                        <li>
+                            <p class="font-semibold text-lg text-gray-900"><strong
+                                    style="color: var(--brand-color);">Enhanced Security</strong> – Protect data with
+                                advanced encryption and compliance standards.</p>
+                        </li>
+                        <li>
+                            <p class="font-semibold text-lg text-gray-900"><strong
+                                    style="color: var(--brand-color);">Accessibility</strong> – Access applications and
+                                data anytime, anywhere.</p>
+                        </li>
+                        <li>
+                            <p class="font-semibold text-lg text-gray-900"><strong
+                                    style="color: var(--brand-color);">Business Continuity</strong> – Ensure resilience
+                                with reliable backup and disaster recovery.</p>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-4xl font-bold mb-10 text-gray-900">Our Cloud Service Offerings</h2>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+
+                <div class="service-card">
+                    <div class="service-icon-box mx-auto">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2 text-gray-900">Cloud Migration</h3>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon-box mx-auto">
+                        <i class="fas fa-server"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2 text-gray-900">Cloud Infrastructure Setup</h3>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon-box mx-auto">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2 text-gray-900">Cloud Security Services</h3>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon-box mx-auto">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2 text-gray-900">Application Hosting</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4 text-center">
+            <p class="font-semibold mb-2" style="color: var(--brand-color);">Why Choose Us?</p>
+            <h2 class="text-4xl font-bold mb-10 text-gray-900 leading-snug">
+                Secure, Scalable, And Smarter <br><span style="color: var(--brand-color);">Cloud Solutions</span>
+            </h2>
+
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+                <div class="choose-us-card">
+                    <i class="icon-line-art fas fa-cogs"></i>
+                    <h3 class="text-xl font-semibold mb-3 text-gray-900">End-To-End Expertise</h3>
+                    <p class="text-gray-600 max-w-sm mx-auto">From migration to management, we cover every aspect of
+                        your
+                        cloud journey.</p>
+                </div>
+
+                <div class="choose-us-card">
+                    <i class="icon-line-art fas fa-shield-alt"></i>
+                    <h3 class="text-xl font-semibold mb-3 text-gray-900">Security First</h3>
+                    <p class="text-gray-600 max-w-sm mx-auto">Robust security protocols to keep your business data safe
+                        and compliant.</p>
+                </div>
+
+                <div class="choose-us-card">
+                    <i class="icon-line-art fas fa-rocket"></i>
+                    <h3 class="text-xl font-semibold mb-3 text-gray-900">Future-Ready Solutions</h3>
+                    <p class="text-gray-600 max-w-sm mx-auto">Flexible, scalable cloud systems designed to grow with
+                        your
+                        business.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="secondary-cta-section">
+        <div class="container mx-auto text-center relative z-10">
+
+            <h2 class="text-5xl font-extrabold text-white tracking-wide mb-4"> Take Your Business To The Cloud
+            </h2>
+
+            <b>
+                <p class="text-lg text-white max-w-4xl mx-auto mb-6">
+                    At Guru Software Solution, we don't just provide cloud services—we deliver a foundation for
+                    innovation,
+                    agility, and long-term success. With our expertise, your business can embrace the cloud confidently
+                    and
+                    stay ahead in the digital era.
+                </p>
+            </b>
+        </div>
+    </section>
+
+    <!--Cloud Services Javascript-->
+    <script>
+        // === 1. Client Counter Animation (470+) ===
+        function startCounter(targetId, targetValue, duration) {
+            const element = document.getElementById(targetId);
+            if (!element) return;
+
+            let start = 0;
+            // Calculate step size to reach targetValue in the given duration (assuming 16ms/frame)
+            const step = Math.ceil(targetValue / (duration / 16));
+
+            const counter = setInterval(() => {
+                start += step;
+                if (start >= targetValue) {
+                    start = targetValue;
+                    clearInterval(counter);
+                }
+                // Append '+' to the number
+                element.textContent = start + '+';
+            }, 16);
+        }
+
+        // === 2. Run Setup Functions ===
+        const clientCountElement = document.getElementById('client-count');
+
+        // Use IntersectionObserver to start the counter only when it comes into view
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    // Target 470 in 2000ms (2 seconds)
+                    startCounter('client-count', 470, 2000);
+                    observer.unobserve(entry.target); // Stop observing once started
+                }
+            });
+        }, {
+            // Start when 50% of the containing section is visible
+            threshold: 0.5
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Start observing the client count element
+            const aboutSection = document.querySelector('.about-section');
+            if (aboutSection) {
+                observer.observe(aboutSection);
+            }
+        });
+    </script>
+</body>
+
+</html>

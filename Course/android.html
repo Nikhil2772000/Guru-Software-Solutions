@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Android App Development - Guru Software Solution</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* ================================================================
+   GLOBAL VARIABLES
+================================================================ */
+        :root {
+        
+            --brand-red: #ee0808;
+            --brand-color: #0be4ae;
+            --primary-red: #f3550c;
+            --brand-text: #114ea3;
+            --brand-white: #ffffff;
+            --brand-light-gray: #f8fafc;
+        }
+
+        /* ================================================================
+   BASE STYLES
+================================================================ */
+        body {
+            background: #f8fafc;
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            color: var(--font-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ================================================================
+   1. HERO BANNER (Screenshot 743)
+================================================================ */
+        .hero-banner {
+            background-image: url('../Images/Android sees.jpeg');
+            background-size: cover;
+            background-position: center;
+            height: 400px;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .hero-banner::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.65);
+            z-index: 1;
+        }
+
+        /* Mobile Fix */
+        @media (max-width: 480px) {
+            .hero-banner {
+                height: 260px;
+            }
+        }
+
+        /* ================================================================
+   UTILITY CLASSES
+================================================================ */
+        .bg-primary-red {
+            background-color: var(--primary-red);
+        }
+
+        .text-primary-red {
+            color: var(--primary-red);
+        }
+
+        .border-primary-red {
+            border-color: var(--primary-red);
+        }
+
+        /* ================================================================
+   SECTION TITLE
+================================================================ */
+        .section-title {
+            font-size: 2rem;
+            font-weight: 600;
+            color: var(--font-color);
+            text-align: center;
+        }
+
+        @media (min-width: 768px) {
+            .section-title {
+                font-size: 2.5rem;
+            }
+        }
+
+        /* ================================================================
+   CLIENT COUNTER BOX (Screenshot 744)
+================================================================ */
+        .client-counter-box {
+            background-color: var(--primary-red);
+            padding: 1.5rem 2rem;
+            border-radius: 0.5rem;
+            text-align: center;
+            color: var(--white);
+            z-index: 20;
+        }
+
+        /* MOBILE */
+        @media (max-width: 480px) {
+            .client-counter-box {
+                padding: 1rem 1.2rem;
+            }
+        }
+
+        /* ================================================================
+   INTERACTIVE CARDS (Process + Why Choose Us)
+================================================================ */
+        .interactive-card {
+            transition: 0.3s ease;
+            border: 1px solid transparent;
+            border-radius: 0.75rem;
+            cursor: pointer;
+            user-select: none;
+            background: var(--white);
+        }
+
+        .interactive-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+            border-color: rgba(81, 177, 233, 0.5);
+        }
+
+        /* ACTIVE PROCESS CARD */
+        .process-card.active {
+            background-color: var(--primary-red);
+            color: var(--white);
+            box-shadow: 0 10px 15px rgba(81, 177, 233, 0.3);
+            border-color: var(--primary-red);
+            transform: none;
+            /* No hover movement */
+        }
+
+        .process-card.active i {
+            color: var(--white) !important;
+        }
+
+        /* Icon color when not active */
+        .process-card:not(.active) i {
+            color: var(--primary-red);
+        }
+
+        /* ================================================================
+   SECONDARY CTA SECTION
+================================================================ */
+        .secondary-cta-section {
+            position: relative;
+            padding: 80px 0;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .secondary-cta-section .background-image {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0;
+        }
+
+        .secondary-cta-section .secondary-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1;
+        }
+
+        .secondary-cta-content {
+            position: relative;
+            z-index: 2;
+            color: white;
+            max-width: 900px;
+            margin: auto;
+            padding: 0 1rem;
+        }
+
+        .secondary-cta-heading {
+            font-size: 2rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        @media (min-width: 768px) {
+            .secondary-cta-heading {
+                font-size: 3rem;
+            }
+        }
+
+        /* ================================================================
+   CTA BUTTON
+================================================================ */
+        .btn-secondary-cta {
+            display: inline-block;
+            background: var(--white);
+            color: var(--primary-red);
+            padding: 0.75rem 2rem;
+            font-weight: 600;
+            border-radius: 0.5rem;
+            margin-top: 1.5rem;
+            text-decoration: none;
+            transition: 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-secondary-cta:hover {
+            background: #f3f4f6;
+            transform: translateY(-2px);
+        }
+
+        /* ================================================================
+   MOBILE RESPONSIVE CTA BUTTON
+================================================================ */
+        @media (max-width: 480px) {
+            .btn-secondary-cta {
+                padding: 0.6rem 1.3rem;
+                font-size: 0.9rem;
+                border-radius: 0.45rem;
+                margin-top: 1rem;
+            }
+
+            .btn-secondary-cta:hover {
+                transform: translateY(-1px);
+            }
+        }
+    </style>
+</head>
+
+<body class="font-sans text-gray-700 bg-white">
+
+    <div class="hero-banner">
+        <h1 class="relative text-5xl md:text-6xl font-extrabold text-white tracking-widest z-10">Android Development
+        </h1>
+    </div>
+
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4 md:flex items-center">
+
+            <div class="md:w-1/2 mb-12 md:mb-0 relative md:pr-12">
+                <div class="w-full h-96 bg-gray-100 rounded-lg overflow-hidden shadow-xl"
+                    style="background-image: url('../Images/android\ app.webp'); background-size: cover; background-position: center;">
+                </div>
+
+                <div class="client-counter-box absolute top-4 right-0 transform translate-x-1/4 -translate-y-1/4">
+                    <div class="text-5xl font-bold text-white" id="client-count">0+</div>
+                    <div class="text-sm font-light text-white whitespace-nowrap"><b>Worldwide Clients</b></div>
+                </div>
+
+                <div
+                    class="absolute left-0 bottom-0 transform translate-y-1/4 w-32 h-32 bg-white p-4 rounded-xl shadow-lg border border-gray-100 flex items-center justify-center">
+                    <img src="../Images/apps.jpeg" alt="Android Logo" class="w-full h-full object-contain rounded-xl">
+                </div>
+                <div
+                    class="absolute right-12 bottom-0 transform translate-y-1/4 w-32 h-32 bg-white p-4 rounded-xl shadow-lg border border-gray-100 flex items-center justify-center">
+                    <img src="../Images/poha.png" alt="App Mockups" class="w-full h-full object-cover rounded-xl">
+                </div>
+            </div>
+
+            <div class="lg:w-1/2 lg:pl-16">
+                <p class="text-lg font-semibold mb-2" style="color: var(--brand-red);">About</p>
+                <h2 class="text-2xl font-semibold mb-2 text-gray-800" style="color: var(--brand-color);">Android
+                    Developer
+                </h2>
+                <h2 class="section-title mb-6">Empowering Businesses With Smart, Scalable Android Apps.</h2>
+                <p class="mb-4 text-gray-600">Android development is more than just building apps — it’s about creating
+                    seamless, engaging, and high-performance mobile experiences. At <strong class="text-red-700"
+                        style="color: var(--brand-red);">Guru Software Solution</strong>, we leverage the power of
+                    Android to build applications that drive business growth, enhance user engagement, and adapt to
+                    evolving mobile trends.</p>
+                <p class="mb-4 text-gray-600">From <strong class="font-semibold text-gray-700">user-friendly consumer
+                        apps</strong> and <strong class="font-semibold text-gray-700">enterprise mobile
+                        solutions</strong> to <strong class="font-semibold text-gray-700">secure APIs and
+                        integrations</strong>, our team of expert Android developers helps businesses unlock the full
+                    potential of mobile technology. We use modern tools, frameworks, and best practices to deliver apps
+                    that are fast, scalable, and compatible across devices, ensuring <strong
+                        class="font-semibold text-gray-700">innovation, performance, and reliability</strong> from
+                    concept to deployment.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 bg-light-bg">
+        <div class="container mx-auto px-4 md:flex items-start">
+            <div class="md:w-1/2 mb-12 md:mb-0 overflow-hidden rounded-xl shadow-2xl">
+                <img src="../Images/professionals-diverse-group-collaborate-boardroom-600nw-2431976515.webp"
+                    alt="Team collaborating on app development" class="w-full h-auto object-cover">
+            </div>
+
+            <div class="md:w-1/2 md:pl-12 bg-white p-8 rounded-xl shadow-xl">
+                <h3 class="text-3xl font-bold text-gray-800 mb-6">Key Capabilities</h3>
+                <ul class="space-y-4 text-lg">
+                    <li>
+                        <strong class="text-primary-red">Custom App Solutions</strong> – Apps designed specifically to
+                        align with your business model and goals.
+                    </li>
+                    <li>
+                        <strong class="text-primary-red">Seamless User Experience</strong> – Engaging UI/UX that drives
+                        retention and customer satisfaction.
+                    </li>
+                    <li>
+                        <strong class="text-primary-red">Enterprise-Grade Apps</strong> – Scalable, secure, and
+                        performance-driven solutions for businesses of all sizes.
+                    </li>
+                    <li>
+                        <strong class="text-primary-red">E-commerce Enablement</strong> – Feature-rich mobile commerce
+                        platforms to maximize sales.
+                    </li>
+                    <li>
+                        <strong class="text-primary-red">Ongoing Optimization</strong> – Continuous monitoring, updates,
+                        and improvements for long-term success.
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="section-title mb-12">How We Work</h2>
+            <div id="process-cards" class="grid grid-cols-1 md:grid-cols-4 gap-8">
+
+                <div class="p-6 rounded-xl shadow-lg border border-gray-200 bg-white interactive-card process-card active"
+                    data-index="0">
+                    <i class="fas fa-file-alt text-4xl mb-4"></i>
+                    <h4 class="text-xl font-semibold mb-3">Requirement Analysis</h4>
+                    <p>Understanding your vision and business objectives.</p>
+                </div>
+
+                <div class="p-6 rounded-xl shadow-lg border border-gray-200 bg-white interactive-card process-card"
+                    data-index="1">
+                    <i class="fas fa-pencil-ruler text-4xl text-primary-red mb-4"></i>
+                    <h4 class="text-xl font-semibold text-gray-800 mb-3">Design & Prototyping</h4>
+                    <p>Creating user-friendly, interactive design prototypes.</p>
+                </div>
+
+                <div class="p-6 rounded-xl shadow-lg border border-gray-200 bg-white interactive-card process-card"
+                    data-index="2">
+                    <i class="fas fa-mobile-alt text-4xl text-primary-red mb-4"></i>
+                    <h4 class="text-xl font-semibold text-gray-800 mb-3">App Development</h4>
+                    <p>Building apps with cutting-edge tools and coding practices.</p>
+                </div>
+
+                <div class="p-6 rounded-xl shadow-lg border border-gray-200 bg-white interactive-card process-card"
+                    data-index="3">
+                    <i class="fas fa-check-circle text-4xl text-primary-red mb-4"></i>
+                    <h4 class="text-xl font-semibold text-gray-800 mb-3">Testing & Deployment</h4>
+                    <p>Rigorously testing and ensuring smooth launch on the Play Store.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 bg-light-bg">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-primary-red text-xl font-semibold uppercase mb-4">Why Choose Us?</h2>
+            <p class="section-title max-w-3xl mx-auto mb-12">Transforming Ideas Into Powerful Android Experiences.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                <div class="p-6 bg-white rounded-xl shadow-lg interactive-card">
+                    <i class="fas fa-code text-6xl text-primary-red mb-6"></i>
+                    <h4 class="text-2xl font-semibold text-gray-800 mb-3">Expert Android Developers</h4>
+                    <p>Experienced team with deep technical expertise.</p>
+                </div>
+
+                <div class="p-6 bg-white rounded-xl shadow-lg interactive-card">
+                    <i class="fas fa-tachometer-alt text-6xl text-primary-red mb-6"></i>
+                    <h4 class="text-2xl font-semibold text-gray-800 mb-3">Performance-Driven Apps</h4>
+                    <p>Optimized for speed, security, and scalability.</p>
+                </div>
+
+                <div class="p-6 bg-white rounded-xl shadow-lg interactive-card">
+                    <i class="fas fa-hands-helping text-6xl text-primary-red mb-6"></i>
+                    <h4 class="text-2xl font-semibold text-gray-800 mb-3">End-To-End Support</h4>
+                    <p>From idea to post-launch maintenance, we've got you covered.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="secondary-cta-section">
+        <img src="../Images/Android sees.jpeg" alt="Let’s Build Your App" class="background-image">
+
+        <div class="secondary-overlay"></div>
+
+        <div class="secondary-cta-content">
+            <h2 class="secondary-cta-heading">Let’s Build Your App</h2>
+            <b>
+                <p class="text-lg font-light max-w-4xl mx-auto mb-4">
+                    Your idea deserves to become the next big Android success story. With our proven expertise and
+                    customer-focused approach, we deliver apps that stand out in a competitive market.
+                </p>
+            </b>
+        </div>
+    </section>
+
+    <!--Android Javascript-->
+    <script>
+        // === 1. Client Counter Animation (Uses 470+ as per Screenshot 744) ===
+        function animateCounter(targetId, endValue, duration) {
+            let startValue = 0;
+            const element = document.getElementById(targetId);
+            const step = Math.ceil(endValue / (duration / 16));
+
+            const counter = setInterval(() => {
+                startValue += step;
+                if (startValue >= endValue) {
+                    clearInterval(counter);
+                    element.textContent = endValue + '+';
+                } else {
+                    element.textContent = startValue + '+';
+                }
+            }, 16);
+        }
+
+        // === 2. Process Card Click Handler (For the 'How We Work' section) ===
+        function setupProcessCardClicks() {
+            const cards = document.querySelectorAll('.process-card');
+
+            cards.forEach(card => {
+                card.addEventListener('click', () => {
+                    // Remove 'active' class from all cards
+                    cards.forEach(c => c.classList.remove('active'));
+
+                    // Add 'active' class to the clicked card
+                    card.classList.add('active');
+                });
+            });
+        }
+
+
+        // Run setup functions when the page loads
+        window.onload = function () {
+            // Animates the client count to 470
+            animateCounter('client-count', 470, 2000);
+
+            // Sets up the click functionality for the 'How We Work' cards
+            setupProcessCardClicks();
+        };
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Java Developer - Guru Software Solution</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        /* --- BRAND COLORS --- */
+        /* ============================================================
+   GLOBAL VARIABLES & BASE SETUP
+============================================================ */
+        :root {
+            --brand-red: #ee0808;
+            --brand-color: #0be4ae;
+            --primary-red: #f3550c;
+            --brand-text: #114ea3;
+            --brand-white: #ffffff;
+            --brand-light-gray: #f8fafc;
+        }
+
+        body {
+            background: #f8fafc;
+            line-height: 1.6;
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            color: var(--brand-text);
+            overflow-x: hidden;
+        }
+
+        /* ============================================================
+   1. HERO BANNER
+============================================================ */
+        .hero-banner {
+            background-image: url('../Images/java special.webp');
+            background-size: cover;
+            background-position: center;
+            height: 400px;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .hero-banner::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+        }
+
+        /* MOBILE RESPONSIVE */
+        @media (max-width: 480px) {
+            .hero-banner {
+                height: 250px;
+            }
+        }
+
+        /* ============================================================
+   2. CAPABILITIES SECTION
+============================================================ */
+        .capabilities-section {
+            background-image: url('../Images/java we.jpg');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            padding: 80px 0;
+        }
+
+        .capabilities-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-color: rgba(139, 0, 0, 0.85);
+            z-index: 1;
+        }
+
+        .capabilities-content-box {
+            position: relative;
+            z-index: 10;
+            background-color: #fff;
+            padding: 40px;
+            border-radius: 10px;
+            max-width: 500px;
+            margin: auto;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Desktop wide alignment */
+        @media (min-width: 1024px) {
+            .capabilities-content-box {
+                margin-left: auto;
+            }
+        }
+
+        /* Mobile spacing */
+        @media (max-width: 480px) {
+            .capabilities-content-box {
+                padding: 25px;
+                max-width: 90%;
+            }
+        }
+
+        /* ============================================================
+   3. ABOUT SECTION – IMAGE GRID
+============================================================ */
+        .about-image-grid {
+            position: relative;
+            height: 400px;
+            width: 100%;
+        }
+
+        .about-image-grid img {
+            border-radius: 8px;
+            object-fit: cover;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .img-main {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 85%;
+            height: 75%;
+            z-index: 1;
+        }
+
+        .img-overlay {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 60%;
+            height: 60%;
+            z-index: 2;
+        }
+
+        .java-logo-card {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            transform: translateY(-50%);
+            background: #fff;
+            padding: 10px 20px;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            z-index: 3;
+            text-align: center;
+        }
+
+        .java-logo-card img {
+            width: 80px;
+        }
+
+        /* Mobile Fix */
+        @media (max-width: 480px) {
+            .about-image-grid {
+                height: 300px;
+            }
+
+            .img-main {
+                width: 100%;
+                height: 65%;
+            }
+
+            .img-overlay {
+                width: 50%;
+                height: 45%;
+            }
+
+            .java-logo-card {
+                left: 10px;
+                padding: 8px 14px;
+            }
+        }
+
+        /* ============================================================
+   4. WHY CHOOSE US – ROUND ICONS
+============================================================ */
+        .choose-us-icon-container {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            width: 100px;
+            height: 100px;
+            border: 2px solid var(--brand-red);
+            border-radius: 50%;
+            margin-bottom: 20px;
+        }
+
+        .choose-us-icon-container i {
+            font-size: 40px;
+            color: var(--brand-red);
+        }
+
+        /* Mobile */
+        @media (max-width: 480px) {
+            .choose-us-icon-container {
+                width: 80px;
+                height: 80px;
+            }
+
+            .choose-us-icon-container i {
+                font-size: 32px;
+            }
+        }
+
+        /* ============================================================
+   5. HOW WE WORK – HOVER & ACTIVE
+============================================================ */
+        .how-we-work-card {
+            transition: 0.3s ease;
+            cursor: pointer;
+        }
+
+        .how-we-work-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 15px 25px rgba(0, 0, 0, 0.15);
+            border-color: rgba(139, 0, 0, 0.3);
+        }
+
+        .process-card.active {
+            background-color: var(--brand-red) !important;
+            color: var(--brand-white) !important;
+            box-shadow: 0 10px 15px rgba(139, 0, 0, 0.5) !important;
+        }
+
+        .process-card.active * {
+            color: var(--brand-white) !important;
+        }
+
+        /* ============================================================
+   6. SECONDARY CTA SECTION
+============================================================ */
+        .secondary-cta-section {
+            position: relative;
+            padding: 60px 0;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .secondary-cta-section .background-image {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .secondary-cta-section .secondary-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.55);
+            backdrop-filter: brightness(0.9);
+        }
+
+        .secondary-cta-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            margin: auto;
+            padding: 0 1rem;
+            color: white;
+        }
+
+        .secondary-cta-heading {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        /* Tablet & Desktop */
+        @media (min-width: 768px) {
+            .secondary-cta-heading {
+                font-size: 3rem;
+            }
+        }
+
+        /* CTA Button */
+        .btn-secondary-cta {
+            display: inline-block;
+            background: white;
+            color: var(--brand-red);
+            padding: 0.75rem 2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            margin-top: 1.5rem;
+            transition: 0.3s ease;
+            text-decoration: none;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-secondary-cta:hover {
+            background: #f3f4f6;
+            transform: translateY(-2px);
+        }
+
+        /* Mobile */
+        @media (max-width: 480px) {
+            .secondary-cta-section {
+                padding: 50px 0;
+            }
+
+            .secondary-cta-heading {
+                font-size: 1.7rem;
+            }
+
+            .btn-secondary-cta {
+                padding: 0.65rem 1.5rem;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+
+
+    <div class="hero-banner">
+        <h1 style="color: aqua;" class="relative text-5xl md:text-6xl font-extrabold text-white tracking-widest z-10">
+            Java Development</h1>
+    </div>
+
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4 flex flex-col lg:flex-row items-center justify-between">
+
+            <div class="lg:w-1/2 relative mb-16 lg:mb-0">
+                <div class="relative about-image-grid shadow-xl rounded-lg overflow-hidden">
+                    <img src="../Images/modern-equipped-computer-lab-scaled.jpg" alt="Cross-Platform App Visual"
+                        class="w-full h-full object-cover">
+
+                    <img src="../Images/about_img02.jpg" alt="Woman working on laptop" class="img-overlay">
+
+                    <div class="java-logo-card">
+                        <img src="../Images/Java-Logo.png" alt="Advanced Java Logo">
+                    </div>
+
+                    <div class="absolute top-0 right-0 p-4 rounded-lg shadow-xl text-center z-20"
+                        style="background-color: var(--brand-red); color: white; width: 150px;">
+                        <span id="client-count" class="text-4xl font-bold">0</span>
+                        <p class="text-sm">Worldwide Clients</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:w-1/2 lg:pl-16">
+                <p class="text-lg font-semibold mb-2" style="color: var(--brand-red);">About</p>
+                <h2 class="text-2xl font-semibold mb-2 text-gray-800" style="color: var(--brand-color);">Java Developer
+                </h2>
+                <h3 class="text-4xl font-bold mb-6 text-gray-900 leading-tight">Empowering Businesses With <br>Robust
+                    Java Solutions</h3>
+                <p class="mb-4 text-gray-600"> Java is a powerful programming language that forms the backbone of
+                    secure, scalable, and enterprise-grade applications. At <strong class="text-red-700"
+                        style="color: var(--brand-red);">Guru Software Solution</strong>, we leverage the power of
+                    Java to build solutions that handle complex business processes, ensure high performance, and
+                    adapt to future growth.</p>
+                <p class="mb-4 text-gray-600">From <strong class="font-semibold text-gray-700">enterprise applications
+                        and cloud integrations</strong> to <strong class="font-semibold text-gray-700">secure APIs and
+                        web platforms</strong>, our team of expert developers helps businesses unlock the full potential
+                    of Java technology.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="capabilities-section relative overflow-hidden">
+        <div class="container mx-auto px-4 relative z-10 flex flex-col lg:flex-row items-center">
+
+            <div class="lg:w-1/2 mb-10 lg:mb-0 relative z-10">
+                <img src="../Images/Custom-Software-Application-Development.jpg" alt="Software Application Development"
+                    class="w-full h-auto rounded-lg shadow-xl max-w-lg mx-auto" style="filter: brightness(0.9);" />
+            </div>
+
+            <div class="lg:w-1/2">
+                <div class="capabilities-content-box">
+                    <h3 class="text-3xl font-bold mb-6 text-gray-900">Key Capabilities</h3>
+                    <ul class="space-y-5 text-gray-700">
+                        <li>
+                            <p class="font-semibold text-lg text-gray-900">Enterprise Application Development –</p>
+                            <p class="text-sm">Build powerful, large-scale business applications.</p>
+                        </li>
+                        <li>
+                            <p class="font-semibold text-lg text-gray-900">Web & Cloud Integration –</p>
+                            <p class="text-sm">Connect applications seamlessly with modern platforms.</p>
+                        </li>
+                        <li>
+                            <p class="font-semibold text-lg text-gray-900">API & Middleware Solutions –</p>
+                            <p class="text-sm">Enable smooth data exchange across systems.</p>
+                        </li>
+                        <li>
+                            <p class="font-semibold text-lg text-gray-900">Performance Optimization –</p>
+                            <p class="text-sm">Enhance speed, reliability, and scalability.</p>
+                        </li>
+                        <li>
+                            <p class="font-semibold text-lg text-gray-900">Secure Application Development –</p>
+                            <p class="text-sm">Strong security measures for sensitive data handling.</p>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-4xl font-bold mb-10 text-gray-900">How We Work</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+
+                <div class="bg-white p-8 rounded-xl shadow-lg how-we-work-card process-card active">
+                    <div class="text-4xl text-gray-800 mb-4">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2 text-gray-800">Requirement Analysis</h3>
+                    <p class="text-sm text-gray-600">Understand client goals, workflows, and challenges.</p>
+                </div>
+
+                <div class="bg-white p-8 rounded-xl shadow-lg how-we-work-card process-card">
+                    <div class="text-4xl text-gray-800 mb-4">
+                        <i class="fas fa-cloud"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2 text-gray-800">Architecture Design</h3>
+                    <p class="text-sm text-gray-600">Create scalable and modular Java-based solutions.</p>
+                </div>
+
+                <div class="bg-white p-8 rounded-xl shadow-lg how-we-work-card process-card">
+                    <div class="text-4xl text-gray-800 mb-4">
+                        <i class="fas fa-sync-alt"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2 text-gray-800">Agile Development</h3>
+                    <p class="text-sm text-gray-600">Iterative coding, testing, and client feedback.</p>
+                </div>
+
+                <div class="bg-white p-8 rounded-xl shadow-lg how-we-work-card process-card">
+                    <div class="text-4xl text-gray-800 mb-4">
+                        <i class="fas fa-puzzle-piece"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2 text-gray-800">Integration & Deployment</h3>
+                    <p class="text-sm text-gray-600">Smooth rollout with minimal downtime.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4 text-center">
+            <p class="font-semibold mb-2" style="color: var(--brand-red);">Why Choose Us?</p>
+            <h2 class="text-4xl font-bold mb-10 text-gray-900 leading-snug">From Data to Decisions, We Deliver <span
+                    style="color: var(--brand-red);">Clarity</span></h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+
+                <div class="flex flex-col items-center">
+                    <div class="choose-us-icon-container">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 text-gray-900">Proven Expertise</h3>
+                    <p class="text-gray-600 max-w-sm">Skilled developers with years of Java enterprise experience.</p>
+                </div>
+
+                <div class="flex flex-col items-center">
+                    <div class="choose-us-icon-container">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 text-gray-900">Tailored Solutions</h3>
+                    <p class="text-gray-600 max-w-sm">Applications built around your unique business model.</p>
+                </div>
+
+                <div class="flex flex-col items-center">
+                    <div class="choose-us-icon-container">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 text-gray-900">Future-Ready Tech</h3>
+                    <p class="text-gray-600 max-w-sm">Scalable, cloud-ready, and performance-driven solutions.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="secondary-cta-section">
+        <img src="../Images/java special.webp" alt="Unlock The Power Of Your Data" class="background-image">
+
+        <div class="secondary-overlay"></div>
+
+        <div class="secondary-cta-content">
+            <h2 style="color: rgb(179, 11, 11);" class="secondary-cta-heading">Unlock The Power Of Your Data</h2>
+            <b>
+                <p class="text-lg font-light max-w-4xl mx-auto mb-4">
+                    Java isn't just a technology — it's a growth enabler. With Guru Software Solution, you get
+                    enterprise-grade solutions that combine performance, security, and scalability, ensuring your
+                    business
+                    stays ahead in the digital era.
+                </p>
+            </b>
+        </div>
+    </section>
+
+    <!--Advance Java Javascript-->
+    <script>
+        // === 1. Client Counter Animation ===
+        function startCounter(targetId, targetValue, duration) {
+            const element = document.getElementById(targetId);
+            if (!element) return;
+
+            let start = 0;
+            // Calculate step size to reach target value over the duration at roughly 60 FPS (16ms per frame)
+            const step = Math.ceil(targetValue / (duration / 16));
+
+            const counter = setInterval(() => {
+                start += step;
+                if (start >= targetValue) {
+                    start = targetValue;
+                    clearInterval(counter); // Stop the counter
+                }
+                // Update the text content
+                element.textContent = start + '+';
+            }, 16);
+        }
+
+        // === 2. Process Card Click Handler (NEW) ===
+        function setupProcessCardClicks() {
+            const cards = document.querySelectorAll('.process-card');
+
+            cards.forEach(card => {
+                // Ensure text and icons have their default gray/red colors before clicking
+                // This is important because the default state is white bg/gray text.
+                const icon = card.querySelector('i');
+                const title = card.querySelector('h3');
+                const description = card.querySelector('p');
+
+                // Add click listener
+                card.addEventListener('click', () => {
+                    // 1. Remove 'active' class from all cards
+                    cards.forEach(c => {
+                        c.classList.remove('active');
+                    });
+
+                    // 2. Add 'active' class to the clicked card
+                    card.classList.add('active');
+                });
+            });
+        }
+
+
+        // === 3. Run Setup Functions ===
+        const clientCountElement = document.getElementById('client-count');
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    // Start the counter for the '470+' clients
+                    startCounter('client-count', 470, 2000); // Target 470 in 2000ms (2 seconds)
+                    observer.unobserve(entry.target); // Stop observing once started
+                }
+            });
+        }, {
+            threshold: 0.5 // Start when 50% of the element is visible
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Start observing the client count element
+            if (clientCountElement) {
+                observer.observe(clientCountElement);
+            }
+
+            // Sets up the click functionality for the 'How We Work' cards
+            setupProcessCardClicks();
+        });
+    </script>
+</body>
+
+</html>

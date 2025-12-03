@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Science Solutions - Guru Software Solution</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* ================================================================
+   GLOBAL COLOR VARIABLES
+================================================================ */
+        :root {
+            --brand-red: #ee0808;
+            --brand-color: #0be4ae;
+            --primary-red: #f3550c;
+            --brand-text: #114ea3;
+            --brand-white: #ffffff;
+            --brand-light-gray: #f8fafc;
+        }
+
+        /* ================================================================
+   BASE STYLES
+================================================================ */
+        body {
+            background: #f8fafc;
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            color: var(--font-color);
+            /* FIXED: removed undefined var(--text-dark) */
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ================================================================
+   HERO BANNER
+================================================================ */
+        .hero-banner {
+            background-image: url('../Images/data oppo.jpg');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            height: 400px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .hero-banner::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.65);
+            z-index: 1;
+        }
+
+        /* MOBILE HERO HEIGHT */
+        @media (max-width: 480px) {
+            .hero-banner {
+                height: 260px;
+            }
+        }
+
+        /* ================================================================
+   UTILITY CLASSES
+================================================================ */
+        .bg-primary-red {
+            background-color: var(--primary-red);
+        }
+
+        .text-primary-red {
+            color: var(--primary-red);
+        }
+
+        .border-primary-red {
+            border-color: var(--primary-red);
+        }
+
+        /* ================================================================
+   SECTION TITLE
+================================================================ */
+        .section-title {
+            font-size: 2rem;
+            font-weight: 600;
+            color: var(--font-color);
+            text-align: center;
+        }
+
+        @media (min-width: 768px) {
+            .section-title {
+                font-size: 2.5rem;
+            }
+        }
+
+        /* ================================================================
+   CLIENT COUNTER BOX
+================================================================ */
+        .client-counter-box {
+            background-color: var(--primary-red);
+            padding: 1.5rem 2rem;
+            border-radius: 0.5rem;
+            text-align: center;
+            color: var(--white);
+        }
+
+        /* MOBILE COUNTER FIX */
+        @media (max-width: 480px) {
+            .client-counter-box {
+                padding: 1rem 1.2rem;
+            }
+        }
+
+        /* ================================================================
+   INTERACTIVE CARDS
+================================================================ */
+        .interactive-card {
+            transition: 0.3s ease-in-out;
+            border: 1px solid transparent;
+            border-radius: 0.75rem;
+            cursor: pointer;
+            user-select: none;
+            background: var(--white);
+        }
+
+        .interactive-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(32, 163, 135, 0.5);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* ACTIVE PROCESS CARD */
+        .process-card.active {
+            background-color: var(--primary-red);
+            color: var(--white);
+            transform: none;
+            /* remove hover lift when active */
+            border-color: var(--primary-red);
+            box-shadow: 0 10px 15px rgba(32, 163, 135, 0.3);
+        }
+
+        .process-card.active i {
+            color: var(--white) !important;
+        }
+
+        .process-card:not(.active) i {
+            color: var(--primary-red);
+        }
+
+        /* ================================================================
+   SECONDARY CTA SECTION
+================================================================ */
+        .secondary-cta-section {
+            position: relative;
+            padding: 80px 0;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .secondary-cta-section .background-image {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0;
+        }
+
+        .secondary-cta-section .secondary-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1;
+        }
+
+        .secondary-cta-section .secondary-cta-content {
+            position: relative;
+            z-index: 2;
+            color: var(--white);
+            max-width: 900px;
+            margin: auto;
+            padding: 0 1rem;
+        }
+
+        .secondary-cta-heading {
+            font-size: 2rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        @media (min-width: 768px) {
+            .secondary-cta-heading {
+                font-size: 3rem;
+            }
+        }
+
+        /* ================================================================
+   CTA BUTTON (Desktop)
+================================================================ */
+        .secondary-cta-section .btn-secondary-cta {
+            display: inline-block;
+            background-color: var(--white);
+            color: var(--primary-red);
+            padding: 0.75rem 2rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            margin-top: 1.5rem;
+            text-decoration: none;
+            transition: 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .secondary-cta-section .btn-secondary-cta:hover {
+            background-color: #f3f4f6;
+            transform: translateY(-2px);
+        }
+
+        /* ================================================================
+   CTA BUTTON (Mobile)
+================================================================ */
+        @media (max-width: 480px) {
+            .secondary-cta-section .btn-secondary-cta {
+                padding: 0.6rem 1.4rem;
+                font-size: 0.9rem;
+                border-radius: 0.45rem;
+                margin-top: 1rem;
+            }
+
+            .secondary-cta-section .btn-secondary-cta:hover {
+                transform: translateY(-1px);
+                /* softer hover */
+            }
+        }
+    </style>
+</head>
+
+<body class="font-sans text-gray-700 bg-white">
+
+    <div class="hero-banner">
+        <h1 style="color: aqua;" class="relative text-5xl md:text-6xl font-extrabold text-white tracking-widest z-10">
+            Data Science</h1>
+    </div>
+    </section>
+
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4 md:flex items-center">
+
+            <div class="md:w-1/2 mb-12 md:mb-0 relative md:pr-12">
+                <div class="w-full h-96 bg-gray-100 rounded-lg overflow-hidden shadow-xl"
+                    style="background-image: url('../Images/data\ science.jpg'); background-size: cover; background-position: center;">
+                </div>
+
+                <div class="client-counter-box absolute top-4 right-0 transform translate-x-1/4 -translate-y-1/4">
+                    <div class="text-5xl font-bold text-white" id="client-count">0+</div>
+                    <div class="text-sm font-light text-white whitespace-nowrap">Worldwide Clients</div>
+                </div>
+
+                <div
+                    class="absolute left-0 bottom-0 transform translate-y-1/4 w-32 h-32 bg-white p-4 rounded-xl shadow-lg border border-gray-100 flex items-center justify-center">
+                    <img src="../Images/data-science.avif" alt="Digital Brain"
+                        class="w-full h-full object-cover rounded-xl">
+                </div>
+                <div
+                    class="absolute right-12 bottom-0 transform translate-y-1/4 w-32 h-32 bg-white p-4 rounded-xl shadow-lg border border-gray-100 flex items-center justify-center">
+                    <img src="../Images/images.jpeg" alt="Data Files" class="w-full h-full object-cover rounded-xl">
+                </div>
+            </div>
+
+            <div class="md:w-1/2 md:pl-12">
+                <p class="text-lg font-semibold text-primary-red uppercase mb-2">About</p>
+                <h2 class="section-title mb-6">Data-Driven Insights for Success</h2>
+                <p class="mb-4 text-gray-600">In today's digital era, data is one of the most powerful assets a business
+                    can own. At <strong class="text-red-700" style="color: var(--brand-red);">Guru Software
+                        Solution</strong>, we help organizations unlock the hidden value of their data through advanced
+                    <strong class="font-semibold text-gray-700">Data Science solutions</strong> that drive smarter
+                    decision-making and business growth.
+                </p>
+                <p class="mb-4 text-gray-600">From <strong class="font-semibold text-gray-700">predictive analytics and
+                        machine learning models</strong> to <strong class="font-semibold text-gray-700">data
+                        visualization and intelligent automation</strong>, our team of expert data scientists transforms
+                    raw data into actionable insights. By leveraging modern tools, algorithms, and best practices, we
+                    empower businesses to make data-driven decisions, optimize processes, and achieve sustainable
+                    success.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 bg-light-bg">
+        <div class="container mx-auto px-4 md:flex items-start">
+            <div class="md:w-1/2 mb-12 md:mb-0 overflow-hidden rounded-xl shadow-2xl">
+                <img src="../Images/team metting.jpg" alt="Team meeting with whiteboard"
+                    class="w-full h-auto object-cover">
+            </div>
+
+            <div class="md:w-1/2 md:pl-12 bg-white p-8 rounded-xl shadow-xl">
+                <h3 class="text-3xl font-bold text-gray-800 mb-6">Key Capabilities</h3>
+                <ul class="space-y-4 text-lg">
+                    <li>
+                        <strong class="text-primary-red">Predictive Analytics</strong> – Anticipate trends and forecast
+                        outcomes.
+                    </li>
+                    <li>
+                        <strong class="text-primary-red">Machine Learning Models</strong> – Build intelligent systems
+                        that learn and improve.
+                    </li>
+                    <li>
+                        <strong class="text-primary-red">Data Visualization</strong> – Interactive dashboards for easy
+                        decision-making.
+                    </li>
+                    <li>
+                        <strong class="text-primary-red">Big Data Processing</strong> – Manage and analyze large-scale
+                        datasets.
+                    </li>
+                    <li>
+                        <strong class="text-primary-red">AI-Powered Insights</strong> – Automate processes and enhance
+                        business intelligence.
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="section-title mb-12">How We Work</h2>
+            <div id="process-cards" class="grid grid-cols-1 md:grid-cols-4 gap-8">
+
+                <div class="p-6 shadow-xl interactive-card process-card active" data-index="0">
+                    <i class="fas fa-cubes text-4xl mb-4"></i>
+                    <h4 class="text-xl font-semibold mb-3">Data Collection & Preparation</h4>
+                    <p>Gather, clean, and structure data for accuracy.</p>
+                </div>
+
+                <div class="p-6 rounded-xl shadow-lg border border-gray-200 bg-white interactive-card process-card"
+                    data-index="1">
+                    <i class="fas fa-cogs text-4xl text-primary-red mb-4"></i>
+                    <h4 class="text-xl font-semibold text-gray-800 mb-3">Model Development</h4>
+                    <p>Apply statistical and AI models tailored to your needs.</p>
+                </div>
+
+                <div class="p-6 rounded-xl shadow-lg border border-gray-200 bg-white interactive-card process-card"
+                    data-index="2">
+                    <i class="fas fa-chart-bar text-4xl text-primary-red mb-4"></i>
+                    <h4 class="text-xl font-semibold text-gray-800 mb-3">Visualization & Reporting</h4>
+                    <p>Convert results into clear, interactive dashboards.</p>
+                </div>
+
+                <div class="p-6 rounded-xl shadow-lg border border-gray-200 bg-white interactive-card process-card"
+                    data-index="3">
+                    <i class="fas fa-chart-line text-4xl text-primary-red mb-4"></i>
+                    <h4 class="text-xl font-semibold text-gray-800 mb-3">Optimization & Support</h4>
+                    <p>Continuously refine models for better outcomes.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 bg-light-bg">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-primary-red text-xl font-semibold uppercase mb-4">Why Choose Us?</h2>
+            <p class="section-title max-w-3xl mx-auto mb-12">Transforming Complex Data Into Clear Business Intelligence.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                <div class="p-6 bg-white rounded-xl shadow-lg interactive-card">
+                    <i class="fas fa-user-tie text-6xl text-primary-red mb-6"></i>
+                    <h4 class="text-2xl font-semibold text-gray-800 mb-3">Expert Data Scientists</h4>
+                    <p>Skilled professionals with cross-industry experience.</p>
+                </div>
+
+                <div class="p-6 bg-white rounded-xl shadow-lg interactive-card">
+                    <i class="fas fa-drafting-compass text-6xl text-primary-red mb-6"></i>
+                    <h4 class="text-2xl font-semibold text-gray-800 mb-3">Custom-Built Models</h4>
+                    <p>Tailored analytics for your business goals.</p>
+                </div>
+
+                <div class="p-6 bg-white rounded-xl shadow-lg interactive-card">
+                    <i class="fas fa-shield-alt text-6xl text-primary-red mb-6"></i>
+                    <h4 class="text-2xl font-semibold text-gray-800 mb-3">Scalable Solutions</h4>
+                    <p>From startups to enterprises, we design for growth.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="secondary-cta-section">
+        <img src="../Images/data oppo.jpg" alt="Unlock The Power Of Your Data" class="background-image">
+
+        <div class="secondary-overlay"></div>
+
+        <div class="secondary-cta-content">
+            <h2 style="color:white" class="secondary-cta-heading">Driving Business with Data</h2>
+            <b>
+                <p style="color: greenyellow" class="text-lg font-light max-w-4xl mx-auto mb-4">
+                    Guru Software Solution, data becomes more than numbers—it becomes your competitive edge. Harness the
+                    power of Data Science to uncover opportunities, improve operations, and stay ahead in the market.
+                </p>
+            </b>
+        </div>
+    </section>
+
+    <!--Datascience Javascript-->
+    <script>
+        // === 1. Client Counter Animation ===
+        function animateCounter(targetId, endValue, duration) {
+            let startValue = 0;
+            const element = document.getElementById(targetId);
+            const step = Math.ceil(endValue / (duration / 16));
+
+            const counter = setInterval(() => {
+                startValue += step;
+                if (startValue >= endValue) {
+                    clearInterval(counter);
+                    element.textContent = endValue + '+';
+                } else {
+                    element.textContent = startValue + '+';
+                }
+            }, 16);
+        }
+
+        // === 2. Process Card Click Handler ===
+        function setupProcessCardClicks() {
+            const cards = document.querySelectorAll('.process-card');
+
+            cards.forEach(card => {
+                card.addEventListener('click', () => {
+                    // Remove 'active' class from all cards
+                    cards.forEach(c => c.classList.remove('active'));
+
+                    // Add 'active' class to the clicked card
+                    card.classList.add('active');
+                });
+            });
+        }
+
+
+        // Run setup functions when the page loads
+        window.onload = function () {
+            // Animates the client count
+            animateCounter('client-count', 470, 2000);
+
+            // Sets up the click functionality for the 'How We Work' cards
+            setupProcessCardClicks();
+        };
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Development (CMS, Dotnet, Angular) - Guru Software Solution</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        /* --- BRAND COLORS (Deep Red/Maroon from the screenshots) --- */
+        :root {
+            --brand-red: #e90d0d;
+            --brand-color: #dd0784;
+            --brand-text: #114ea3;
+            --brand-white: #ffffff;
+            --brand-light-gray: #f8fafc;
+        }
+
+        body {
+            background: var(--brand-light-gray);
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* 1. Hero Banner: Matching Screenshot (804).jpg visual */
+        .hero-banner {
+            background-color: var(--brand-color);
+            background-image: url('../Images/web\ app.jpg');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            height: 400px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        /* 2. About Section: Matching Screenshot (805).jpg structure and style */
+        .about-section {
+            padding: 80px 0;
+            background-color: var(--brand-white);
+        }
+
+        /* The 470+ Clients Card (Matching Screenshot 805).jpg) */
+        .client-count-card {
+            position: absolute;
+            top: 0;
+            right: 5%;
+            z-index: 3;
+            background-color: var(--brand-color);
+            color: var(--brand-white);
+            padding: 20px 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+
+        /* Technology Stack/Image area (Matching Screenshot 805).jpg) */
+        .about-image-grid {
+            position: relative;
+            height: 400px;
+            width: 100%;
+        }
+
+        .img-main {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            z-index: 1;
+        }
+
+        .img-overlay-bottom-left {
+            position: absolute;
+            bottom: -20px;
+            left: -20px;
+            width: 50%;
+            height: 40%;
+            background-color: var(--brand-white);
+            border-radius: 10px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            z-index: 5;
+            padding: 10px;
+            /* Placeholder to show where a supporting image would go */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 14px;
+            color: var(--brand-text);
+            font-weight: 500;
+        }
+
+        .img-overlay-bottom-right {
+            position: absolute;
+            bottom: -50px;
+            right: -20px;
+            width: 55%;
+            height: 35%;
+            /* Matching the 'TECHNOLOGY STACK' graphic style */
+            background-color: var(--brand-color);
+            color: var(--brand-white);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 20px;
+            font-weight: bold;
+            border-radius: 10px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            z-index: 5;
+            text-align: center;
+            line-height: 1.2;
+            padding: 10px;
+        }
+
+        /* 3. Why Our Services (Matching Screenshot 806).jpg structure */
+        .capabilities-section {
+            background-color: var(--brand-color);
+            position: relative;
+            padding: 100px 0;
+            /* Increased padding */
+            background-image: url('../Images/web\ development.jpg');
+            /* Placeholder for the background image */
+            background-size: cover;
+            background-position: center;
+        }
+
+        .capabilities-section::before {
+            /* Dark overlay on the left background image part */
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.65);
+            /* Darker overlay */
+            z-index: 1;
+        }
+
+        /* Visual container for the background image on the left */
+        .capabilities-image-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 400px;
+            /* Match the content box height roughly */
+        }
+
+        .capabilities-content-box {
+            position: relative;
+            z-index: 10;
+            background-color: var(--brand-white);
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            max-width: 550px;
+            /* Ensures it doesn't span full width on large screens */
+            margin: 0 auto;
+            /* Centering on small screens */
+            width: 100%;
+        }
+
+        .capabilities-content-box ul li {
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .capabilities-content-box ul li::before {
+            content: '\2022';
+            /* Bullet point character */
+            color: var(--brand-color);
+            font-weight: bold;
+            display: inline-block;
+            width: 1em;
+            margin-left: -1em;
+        }
+
+        /* 4. Our Services Icons (Matching Screenshot 807).png) */
+        .service-card {
+            background-color: var(--brand-white);
+            border-radius: 10px;
+            padding: 30px 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 2px solid transparent;
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .service-icon-box {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            width: 80px;
+            height: 80px;
+            background-color: transparent;
+            border: 2px solid var(--brand-color);
+            border-radius: 15px;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .service-icon-box i {
+            font-size: 36px;
+            color: var(--brand-color);
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover .service-icon-box {
+            background-color: var(--brand-color);
+        }
+
+        .service-card:hover .service-icon-box i {
+            color: var(--brand-white);
+        }
+
+        /* 5. Why Choose Us Card (Matching Screenshot 808).png) */
+        .choose-us-card {
+            background-color: var(--brand-white);
+            padding: 30px;
+            border-radius: 10px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .choose-us-icon-container {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            width: 60px;
+            height: 60px;
+        }
+
+        .choose-us-icon-container i {
+            font-size: 36px;
+            color: var(--brand-color);
+        }
+
+        /* Custom styles to mimic the line-art icons from Screenshot (808).png - a simple icon and text combo */
+        .icon-line-art {
+            color: var(--brand-color);
+            font-size: 50px;
+        }
+
+        /* 6. Secondary CTA Section: Matching Screenshot (809).jpg visual */
+        .secondary-cta-section {
+            position: relative;
+            padding: 80px 0;
+            text-align: center;
+            overflow: hidden;
+            background-color: var(--brand-color);
+            background-image: url('../Images/web\ app.jpg');
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="hero-banner">
+        <h1 class="relative text-4xl md:text-5xl font-extrabold text-white tracking-wider z-10"> WEB DEVELOPMENT (CMS,
+            DOTNET, ANGULAR)</h1>
+    </div>
+
+    <section class="about-section">
+        <div class="container mx-auto px-4 flex flex-col lg:flex-row items-center justify-between">
+
+            <div class="lg:w-1/2 relative mb-16 lg:mb-0">
+                <div class="relative about-image-grid shadow-xl rounded-lg overflow-hidden">
+                    <img src="../Images/website.png" alt="Cross-Platform App Visual" class="w-full h-full object-cover">
+
+                    <div class="client-count-card">
+                        <span id="client-count" class="text-4xl font-bold">0</span>
+                        <p class="text-sm">Worldwide Clients</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:w-1/2 lg:pl-16">
+                <p class="text-lg font-semibold mb-2" style="color: var(--brand-red);">About</p>
+                <h2 class="text-2xl font-semibold mb-2 text-gray-800" style="color: var(--brand-color);">Web Development
+                </h2>
+                <h3 class="text-4xl font-bold mb-6 text-gray-900 leading-tight">Crafting Dynamic, User-Friendly Websites
+                </h3>
+                <p class="mb-4 text-gray-600">
+                    A powerful online presence starts with a well-built website, and at
+                    <strong class="text-red-700" style="color: var(--brand-red);">Guru Software Solution</strong>,
+                    we create web solutions that are visually appealing, highly functional, and aligned with your
+                    business goals.
+                    Our <strong>Web Development Services</strong> utilize modern technologies such as CMS platforms,
+                    <strong>Dotnet</strong>, and <strong>Angular</strong> to deliver scalable and performance-driven
+                    websites that
+                    elevate your digital presence.
+                </p>
+
+                <p class="mb-4 text-gray-600">
+                    From startups to large enterprises, we build custom web solutions tailored to unique requirements.
+                    Whether it's
+                    <strong class="font-semibold text-gray-700">corporate websites, e-commerce platforms, or enterprise
+                        applications</strong>,
+                    our experts ensure seamless functionality, responsive design, and a smooth user experience. Every
+                    website we build
+                    is secure, SEO-friendly, and future-ready—crafted to attract visitors, engage users, and convert
+                    them into loyal
+                    customers.
+                </p>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="capabilities-section relative overflow-hidden">
+        <div class="container mx-auto px-4 relative z-10 flex flex-col lg:flex-row items-center justify-between gap-12">
+
+            <div class="lg:w-1/2 relative z-10 capabilities-image-container hidden lg:flex">
+                <div class="h-full w-full rounded-lg bg-cover bg-center flex items-center justify-center">
+
+                </div>
+            </div>
+
+            <div class="lg:w-1/2">
+                <div class="capabilities-content-box">
+                    <h3 class="text-3xl font-bold mb-6 text-gray-900">Why Our Web Development Services?</h3>
+                    <ul class="space-y-4 text-gray-700">
+                        <li>
+                            <p class="font-semibold text-lg text-gray-900"><strong
+                                    style="color: var(--brand-color);">CMS Flexibility</strong> – Easy-to-manage
+                                websites built on robust content management systems.</p>
+                        </li>
+                        <li>
+                            <p class="font-semibold text-lg text-gray-900"><strong
+                                    style="color: var(--brand-color);">Dotnet Power</strong> – Secure, scalable, and
+                                enterprise-grade web applications.</p>
+                        </li>
+                        <li>
+                            <p class="font-semibold text-lg text-gray-900"><strong
+                                    style="color: var(--brand-color);">Angular Excellence</strong> – Modern, responsive,
+                                and dynamic front-end experiences.</p>
+                        </li>
+                        <li>
+                            <p class="font-semibold text-lg text-gray-900"><strong
+                                    style="color: var(--brand-color);">Custom Solutions</strong> – Websites designed to
+                                fit your unique goals and brand identity.</p>
+                        </li>
+                        <li>
+                            <p class="font-semibold text-lg text-gray-900"><strong
+                                    style="color: var(--brand-color);">Performance & Security</strong> – Optimized for
+                                speed, security, and reliability.</p>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-4xl font-bold mb-10 text-gray-900">Our Web Development Services</h2>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+
+                <div class="service-card">
+                    <div class="service-icon-box mx-auto">
+                        <i class="fas fa-desktop"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2 text-gray-900">Custom Website Development</h3>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon-box mx-auto">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2 text-gray-900">E-Commerce Development</h3>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon-box mx-auto">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2 text-gray-900">Enterprise Web Apps</h3>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon-box mx-auto">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2 text-gray-900">Website Maintenance & Support</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4 text-center">
+            <p class="font-semibold mb-2" style="color: var(--brand-color);">Why Choose Us?</p>
+            <h2 class="text-4xl font-bold mb-10 text-gray-900 leading-snug">
+                Building Websites That Work <br><span style="color: var(--brand-color);">Smarter For You</span>
+            </h2>
+
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+                <div class="choose-us-card">
+                    <div class="choose-us-icon-container mx-auto">
+                        <i class="icon-line-art fas fa-user-tie"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 text-gray-900">Experienced Developers</h3>
+                    <p class="text-gray-600 max-w-sm mx-auto">Expertise in CMS, Dotnet, and Angular to deliver tailored
+                        solutions.</p>
+                </div>
+
+                <div class="choose-us-card">
+                    <div class="choose-us-icon-container mx-auto">
+                        <i class="icon-line-art fas fa-chart-line"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 text-gray-900">Performance-Driven Design</h3>
+                    <p class="text-gray-600 max-w-sm mx-auto">Websites optimized for speed, responsiveness, and seamless
+                        usability.</p>
+                </div>
+
+                <div class="choose-us-card">
+                    <div class="choose-us-icon-container mx-auto">
+                        <i class="icon-line-art fas fa-lock"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 text-gray-900">Secure & Scalable</h3>
+                    <p class="text-gray-600 max-w-sm mx-auto">Future-ready platforms built with the highest standards of
+                        security.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="secondary-cta-section">
+        <div class="container mx-auto text-center relative z-10">
+            <h2 class="text-5xl font-extrabold text-white tracking-wide mb-4">Let's Build Your Online Presence</h2>
+            <b>
+                <p class="text-lg text-white max-w-4xl mx-auto">
+                    At Guru Software Solution, we go beyond coding—we create digital platforms that engage users and
+                    drive
+                    business growth. With our technical expertise and creative approach, we ensure your website stands
+                    out
+                    and delivers measurable results.
+                </p>
+            </b>
+        </div>
+    </section>
+
+    <!--Web Developer Javascript-->
+    <script>
+        function startCounter(id, target, duration) {
+            const el = document.getElementById(id);
+            let count = 0;
+            const step = Math.ceil(target / (duration / 16));
+
+            const interval = setInterval(() => {
+                count += step;
+                if (count >= target) {
+                    count = target;
+                    clearInterval(interval);
+                }
+                el.textContent = count + "+";
+            }, 16);
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        startCounter("client-count", 470, 2000);
+                        observer.unobserve(entry.target);
+                    }
+                });
+            });
+
+            const countBox = document.getElementById("client-count");
+            observer.observe(countBox);
+        });
+    </script>
+</body>
+
+</html>

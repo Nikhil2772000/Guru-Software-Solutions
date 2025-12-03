@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Analytics - Guru Software Solution</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        /* ==========================================================
+   BRAND COLORS
+========================================================== */
+        :root {
+              --brand-red: #f70c0c;
+            --brand-color: #f1da0b;
+            --brand-text: #114ea3;
+            --brand-white: #ffffff;
+            --brand-light-gray: #f8fafc;
+        }
+
+        body {
+            background: var(--brand-light-gray);
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* ==========================================================
+   1. HERO BANNER
+========================================================== */
+        .hero-banner {
+            background-color: var(--brand-color);
+            background-image: url('../Images/data ana.jpg');
+            background-size: cover;
+            background-position: center;
+            height: 400px;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        /* ==========================================================
+   2. ABOUT SECTION
+========================================================== */
+        .about-section {
+            padding: 80px 0;
+            background-color: var(--brand-white);
+        }
+
+        /* Card on top of image */
+        .client-count-card {
+            position: absolute;
+            top: 0;
+            right: 5%;
+            z-index: 3;
+            background-color: var(--brand-color);
+            color: var(--brand-white);
+            padding: 20px 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+
+        .about-image-grid {
+            position: relative;
+            height: 400px;
+            width: 100%;
+        }
+
+        .img-main {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 8px;
+            position: absolute;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Prevent unused overlays */
+        .img-overlay-bottom-left,
+        .img-overlay-bottom-right {
+            display: none;
+        }
+
+        /* ==========================================================
+   3. CAPABILITIES SECTION
+========================================================== */
+        .capabilities-section {
+            padding: 100px 0;
+            background-image:
+                url('../Images/data analytics.jpg');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .capabilities-image-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 400px;
+        }
+
+        .capabilities-content-box {
+            background-color: var(--brand-white);
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            max-width: 550px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 10;
+        }
+
+        .capabilities-content-box ul li {
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .capabilities-content-box ul li::before {
+            content: '•';
+            color: var(--brand-color);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        /* ==========================================================
+   4. SERVICE CARDS
+========================================================== */
+        .service-card {
+            background-color: var(--brand-white);
+            border-radius: 10px;
+            padding: 30px 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            cursor: pointer;
+            transition: 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 200px;
+        }
+
+        .service-icon-box {
+            width: 80px;
+            height: 80px;
+            border: 2px solid var(--brand-color);
+            border-radius: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 15px;
+            transition: 0.3s ease;
+        }
+
+        .service-icon-box i {
+            font-size: 36px;
+            color: var(--brand-color);
+        }
+
+        .service-card:hover .service-icon-box {
+            background-color: var(--brand-color);
+        }
+
+        .service-card:hover .service-icon-box i {
+            color: var(--brand-white);
+        }
+
+        /* ==========================================================
+   5. WHY CHOOSE US
+========================================================== */
+        .choose-us-card {
+            background-color: var(--brand-white);
+            padding: 30px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        .choose-us-icon-container {
+            width: 60px;
+            height: 60px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .choose-us-icon-container i {
+            font-size: 36px;
+            color: var(--brand-color);
+        }
+
+        .icon-line-art {
+            font-size: 50px;
+            color: var(--brand-color);
+        }
+
+        /* ==========================================================
+   6. SECONDARY CTA
+========================================================== */
+        .secondary-cta-section {
+            padding: 80px 0;
+            text-align: center;
+            background-color: var(--brand-color);
+            background-image: url('../Images/data ana.jpg');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .secondary-cta-section .btn-secondary-cta {
+            display: inline-block;
+            background-color: var(--brand-white);
+            color: var(--brand-color);
+            padding: 0.75rem 2rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            margin-top: 1.5rem;
+            transition: 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            text-decoration: none;
+        }
+
+        .secondary-cta-section .btn-secondary-cta:hover {
+            background-color: #f3f4f6;
+            transform: translateY(-2px);
+        }
+
+        /* ==========================================================
+   RESPONSIVE MEDIA QUERIES
+========================================================== */
+
+        /* 📱 MOBILE (0–768px) */
+        @media (max-width: 768px) {
+
+            .hero-banner {
+                height: 260px;
+                padding: 20px;
+            }
+
+            .about-section {
+                padding: 60px 15px;
+            }
+
+            .about-image-grid {
+                height: 240px;
+            }
+
+            .client-count-card {
+                top: 10px;
+                right: 10px;
+                padding: 14px 18px;
+                font-size: 14px;
+            }
+
+            .capabilities-section {
+                padding: 50px 15px;
+                text-align: center;
+            }
+
+            .capabilities-image-container {
+                height: 220px;
+            }
+
+            .capabilities-content-box {
+                padding: 22px;
+            }
+
+            .service-card {
+                padding: 20px;
+            }
+
+            .choose-us-card {
+                padding: 22px;
+            }
+
+            .icon-line-art {
+                font-size: 40px;
+            }
+
+            .secondary-cta-section {
+                padding: 50px 15px;
+            }
+
+            .btn-secondary-cta {
+                width: 100%;
+                padding: 0.8rem 1.2rem;
+                font-size: 1rem;
+            }
+        }
+
+        /* 📟 TABLET (768–1024px) */
+        @media (max-width: 1024px) {
+
+            .hero-banner {
+                height: 300px;
+            }
+
+            .about-section {
+                padding: 60px 0;
+            }
+
+            .about-image-grid {
+                height: 300px;
+            }
+
+            .client-count-card {
+                padding: 12px 16px;
+                font-size: 13px;
+            }
+
+            .capabilities-image-container {
+                height: 260px;
+            }
+
+            .capabilities-content-box {
+                padding: 28px;
+            }
+
+            .service-card {
+                padding: 24px 18px;
+            }
+
+            .choose-us-card {
+                padding: 24px;
+            }
+
+            .secondary-cta-section {
+                padding: 65px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="hero-banner">
+        <h1 class="relative text-4xl md:text-5xl font-extrabold text-white tracking-wider z-10 text-center">
+            Data Analytics
+        </h1>
+
+    </div>
+
+    <section class="about-section">
+        <div class="container mx-auto px-4 flex flex-col lg:flex-row items-center justify-between">
+            <div class="lg:w-1/2 relative mb-16 lg:mb-0">
+                <div class="relative about-image-grid shadow-xl rounded-lg overflow-hidden">
+                    <img src="../Images/data demo.jpeg" alt="Cross-Platform App Visual"
+                        class="w-full h-full object-cover">
+
+                    <div class="client-count-card">
+                        <span id="client-count" class="text-4xl font-bold">0</span>
+                        <p class="text-sm">Worldwide Clients</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:w-1/2 lg:pl-16">
+                <p class="text-lg font-semibold mb-2" style="color: var(--brand-red);">About</p>
+                <h2 class="text-2xl font-semibold mb-2 text-gray-800" style="color: var(--brand-color);">Data Analytics
+                </h2>
+                <h3 class="text-4xl font-bold mb-6 text-gray-900 leading-tight">Turning Raw Data into Actionable
+                    Insights</h3>
+                <p class="mb-4 text-gray-600">
+                    In today’s data-driven world, businesses thrive on meaningful insights, and at
+                    <strong class="text-red-700" style="color: var(--brand-red);">Guru Software Solution</strong>,
+                    we help organizations unlock the true value of their data. Our
+                    <strong>Data Analytics Services</strong> transform complex, unstructured information into clear,
+                    actionable insights that drive smarter decisions and sustainable growth.
+                </p>
+
+                <p class="mb-4 text-gray-600">
+                    From emerging startups to large enterprises, we build analytics strategies tailored to your unique
+                    goals. Whether it’s
+                    <strong class="font-semibold text-gray-700">descriptive, diagnostic, predictive, or prescriptive
+                        analytics</strong>,
+                    our experts leverage advanced tools and methodologies to uncover hidden trends, identify patterns,
+                    and enhance operational efficiency. We empower your business with insights that boost performance,
+                    elevate customer engagement, and strengthen your competitive advantage.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="capabilities-section relative overflow-hidden">
+        <div class="container mx-auto px-4 relative z-10 flex flex-col lg:flex-row items-center justify-between gap-12">
+
+            <div class="lg:w-1/2 relative z-10 capabilities-image-container hidden lg:flex">
+                <div class="h-full w-full rounded-lg bg-cover bg-center flex items-center justify-center">
+                </div>
+            </div>
+
+            <div class="lg:w-1/2">
+                <div class="capabilities-content-box">
+                    <h3 class="text-3xl font-bold mb-6 text-gray-900">Why Our Data Analytics Services?</h3>
+                    <ul class="space-y-4 text-gray-700">
+                        <li>
+                            <p class="font-semibold text-lg text-gray-900"><strong
+                                    style="color: var(--brand-color);">Actionable Intelligence</strong> – Move beyond
+                                reports to real-time, strategic decision-making.</p>
+                        </li>
+                        <li>
+                            <p class="font-semibold text-lg text-gray-900"><strong
+                                    style="color: var(--brand-color);">Advanced Modeling</strong> – Utilize predictive
+                                analytics to forecast trends and mitigate risks.</p>
+                        </li>
+                        <li>
+                            <p class="font-semibold text-lg text-gray-900"><strong style="color: var(--brand-color);">BI
+                                    Dashboarding</strong> – Create intuitive, powerful dashboards with tools like Power
+                                BI and Tableau.</p>
+                        </li>
+                        <li>
+                            <p class="font-semibold text-lg text-gray-900"><strong
+                                    style="color: var(--brand-color);">Data Security</strong> – Implement robust
+                                protocols for data governance and privacy compliance.</p>
+                        </li>
+                        <li>
+                            <p class="font-semibold text-lg text-gray-900"><strong
+                                    style="color: var(--brand-color);">Scalable Solutions</strong> – Architecture
+                                designed to grow seamlessly with your data volume.</p>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-4xl font-bold mb-10 text-gray-900">Our Key Data Analytics Services</h2>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+
+                <div class="service-card">
+                    <div class="service-icon-box mx-auto">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2 text-gray-900">Business Intelligence (BI)</h3>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon-box mx-auto">
+                        <i class="fas fa-magic"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2 text-gray-900">Predictive Modeling</h3>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon-box mx-auto">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2 text-gray-900">Data Warehousing</h3>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon-box mx-auto">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2 text-gray-900">Data Visualization</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4 text-center">
+            <p class="font-semibold mb-2" style="color: var(--brand-color);">Why Choose Us?</p>
+            <h2 class="text-4xl font-bold mb-10 text-gray-900 leading-snug">
+                Data Solutions That Drive <br><span style="color: var(--brand-color);">Real Business Outcomes</span>
+            </h2>
+
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+                <div class="choose-us-card">
+                    <div class="choose-us-icon-container mx-auto">
+                        <i class="icon-line-art fas fa-cogs"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 text-gray-900">Process Automation</h3>
+                    <p class="text-gray-600 max-w-sm mx-auto">Automating data pipelines (ETL) for efficiency and
+                        real-time accuracy.</p>
+                </div>
+
+                <div class="choose-us-card">
+                    <div class="choose-us-icon-container mx-auto">
+                        <i class="icon-line-art fas fa-project-diagram"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 text-gray-900">Holistic Data Strategy</h3>
+                    <p class="text-gray-600 max-w-sm mx-auto">A complete approach from data collection to predictive
+                        insights.</p>
+                </div>
+
+                <div class="choose-us-card">
+                    <div class="choose-us-icon-container mx-auto">
+                        <i class="icon-line-art fas fa-rocket"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 text-gray-900">Accelerated Insights</h3>
+                    <p class="text-gray-600 max-w-sm mx-auto">Rapid deployment of BI tools to get faster time-to-value
+                        from your data.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="secondary-cta-section">
+        <div class="container mx-auto text-center relative z-10">
+
+            <h2 class="text-5xl font-extrabold text-white tracking-wide mb-4">Ready to Unlock Your Data's Potential?
+            </h2>
+
+            <b>
+                <p class="text-lg text-white max-w-4xl mx-auto mb-6">
+                    Stop guessing and start knowing. Our data analytics solutions provide the clarity and foresight you
+                    need
+                    to outperform the competition and secure your business's future.
+                </p>
+            </b>
+        </div>
+    </section>
+
+    <!--Data analytics Javascript-->
+    <script>
+        // === 1. Client Counter Animation (470+) ===
+        function startCounter(targetId, targetValue, duration) {
+            const element = document.getElementById(targetId);
+            if (!element) return;
+
+            let start = 0;
+            const step = Math.ceil(targetValue / (duration / 16));
+
+            const counter = setInterval(() => {
+                start += step;
+                if (start >= targetValue) {
+                    start = targetValue;
+                    clearInterval(counter);
+                }
+                element.textContent = start + '+';
+            }, 16);
+        }
+
+        // === 2. Run Setup Functions ===
+        const clientCountElement = document.getElementById('client-count');
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    // Target 470 in 2000ms (2 seconds)
+                    startCounter('client-count', 470, 2000);
+                    observer.unobserve(entry.target); // Stop observing once started
+                }
+            });
+        }, {
+            threshold: 0.5 // Start when 50% of the element is visible
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Start observing the client count element
+            if (clientCountElement) {
+                observer.observe(clientCountElement);
+            }
+        });
+    </script>
+</body>
+
+</html>
