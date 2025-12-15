@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Thank You - Guru Software Solution</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- 1. Custom Tailwind Configuration (CORRECTLY PLACED IN A SCRIPT TAG) -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        // Defined custom red for branding
+                        'primary-red': '#AD1E2C',
+                        'dark-gray': '#1F2937',
+                    },
+                    fontFamily: {
+                        // Set Inter as the primary font
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+
+     <!-- Load Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Load Inter font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+
+    <style>
+         :root {
+            --primary-red: #e90d3d;
+            --primary-red-dark: #3f0815;
+            --light-red: #ffb6c1;
+            --light-bg: #f5e9eb;
+            --white: #ffe6e6;
+            --text-dark: #1a1a1a;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            background: #f8fafc;
+            line-height: 1.6;
+            margin: 0;
+            color: var(--text-dark);
+        }
+
+        /* ===============================
+           FULL SCREEN BANNER BACKGROUND
+        =============================== */
+        .thankyou-wrapper {
+            min-height: 100vh;
+            background:
+                linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+                url('./Images/about us.jpg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            position: relative;
+        }
+
+        /* ===============================
+           THANK YOU CARD
+        =============================== */
+        .thankyou-card {
+            background: #ffffff;
+            width: 100%;
+            max-width: 520px;
+            padding: 36px 28px;
+            border-radius: 18px;
+            text-align: center;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.35);
+            animation: fadeUp 0.6s ease forwards;
+            position: relative;
+            z-index: 2;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ===============================
+           THANK YOU IMAGE / ICON
+        =============================== */
+        .thankyou-img {
+            width: 120px;
+            margin: 0 auto 10px;
+        }
+
+        /* ===============================
+           BUTTON
+        =============================== */
+        .back-btn {
+            background: #e90d3d;
+            color: #ffffff;
+            padding: 14px 26px;
+            border-radius: 30px;
+            font-weight: 600;
+            display: block;
+            transition: 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: #c90a34;
+            transform: translateY(-2px);
+        }
+
+        /* ===============================
+           CONFETTI (PHATAKA)
+        =============================== */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            top: 50%;
+            left: 50%;
+            opacity: 0.9;
+            animation: explode 1.2s ease-out forwards;
+            z-index: 1;
+        }
+
+        @keyframes explode {
+            0% {
+                transform: translate(0, 0) scale(1);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translate(var(--x), var(--y)) scale(0.2);
+                opacity: 0;
+            }
+        }
+
+        /* ===============================
+           MOBILE
+        =============================== */
+        @media (max-width: 480px) {
+            .thankyou-card {
+                padding: 26px 20px;
+            }
+
+            .thankyou-img {
+                width: 100px;
+            }
+        }
+
+
+        /* ================================================================
+   LOGO
+================================================================ */
+        .logo img {
+            height: 55px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        /* ================================================================
+   NAVBAR MAIN STYLE
+================================================================ */
+        .navbar-content {
+            background: #ddd3d3;
+            padding: 12px 18px;
+            border-bottom: 1px solid #dcd8ec;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: 0.3s ease;
+        }
+
+        /* Scroll Shadow */
+        .navbar-scrolled {
+            box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.10);
+        }
+
+        /* Desktop menu links */
+        .nav-menu a,
+        .nav-menu ul li a {
+            color: #332f2f;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: 0.25s ease;
+            padding: 10px 14px;
+            display: inline-block;
+        }
+
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            color: var(--primary-red);
+        }
+
+        /* Get A Quote Button */
+        .quote-btn {
+            background: var(--primary-red);
+            padding: 10px 22px;
+            border-radius: 25px;
+            color: #fff !important;
+            font-weight: 600;
+            transition: 0.3s ease;
+        }
+
+        .quote-btn:hover {
+            background: var(--primary-red-dark);
+            transform: translateY(-2px);
+        }
+
+        /* ================================================================
+   DESKTOP DROPDOWN
+================================================================ */
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            min-width: 220px;
+            padding: 8px 0;
+            background: #fafafa;
+            border-radius: 8px;
+            border-top: 3px solid var(--primary-red);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .dropdown-menu li a {
+            padding: 10px 16px;
+            display: block;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .dropdown-menu li a:hover {
+            background: #f7dada;
+            color: var(--primary-red);
+        }
+
+        /* Desktop hover dropdown */
+        @media (min-width: 1025px) {
+            .dropdown:hover .dropdown-menu {
+                display: block;
+                animation: slideDown 0.25s ease;
+            }
+        }
+
+        /* Slide-down animation */
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-6px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ================================================================
+   MOBILE MENU
+================================================================ */
+        .mobile-toggle {
+            font-size: 32px;
+            background: none;
+            border: none;
+            color: #333;
+            cursor: pointer;
+        }
+
+        /* Mobile Panel */
+        #mobile-menu-panel {
+            width: 280px;
+            background: #fff;
+            height: 100vh;
+            padding: 20px;
+            overflow-y: auto;
+            box-shadow: 2px 0 12px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Mobile Header */
+        .mobile-header {
+            padding: 16px 0;
+            border-bottom: 1px solid #e6e6e6;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Mobile links */
+        .mobile-menu-links a {
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+            padding: 12px 0;
+            display: block;
+        }
+
+        /* Mobile Dropdown Toggle */
+        .mobile-dropdown-toggle {
+            font-size: 16px;
+            font-weight: 600;
+            padding: 14px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        /* Mobile dropdown list */
+        .mobile-dropdown {
+            display: none;
+            flex-direction: column;
+            padding-left: 18px;
+            margin-top: 6px;
+        }
+
+        .mobile-dropdown.show {
+            display: flex !important;
+        }
+
+        .mobile-dropdown li a {
+            font-size: 15px;
+            padding: 10px 0;
+        }
+
+        /* Mobile CTA Button */
+        .mobile-cta {
+            background: var(--primary-red);
+            padding: 14px;
+            margin-top: 20px;
+            text-align: center;
+            color: #fff;
+            font-weight: 600;
+            border-radius: 30px;
+        }
+
+        /* Hide desktop nav on mobile */
+        @media (max-width: 1024px) {
+            .nav-menu {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar-content sticky top-0 z-50 bg-white">
+        <div class="container mx-auto px-4 flex justify-between items-center py-4 max-w-7xl">
+
+            <a href="index.html" class="logo flex items-center">
+                <img src="./Images/logo.png" alt="GSS Logo" class="h-10 w-auto">
+            </a>
+
+            <div class="hidden lg:flex items-center space-x-8">
+                <ul class="flex items-center space-x-8 font-semibold">
+                    <li><a href="index.html" class="text-primary-red">Home</a></li>
+                    <li><a href="about.html" class="hover:text-primary-red">About</a></li>
+
+                    <li class="dropdown relative group">
+                        <button class="hover:text-primary-red flex items-center cursor-pointer">
+                            Services <i class="fas fa-angle-down ml-1 text-sm"></i>
+                        </button>
+                        <ul
+                            class="dropdown-menu absolute left-0 bg-white shadow-md rounded mt-2 w-56 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition">
+                            <li><a href="Services/mobileapp.html" class="block px-4 py-2 hover:bg-gray-100">Mobile App
+                                    Development</a></li>
+                            <li><a href="Services/webdevelopment.html" class="block px-4 py-2 hover:bg-gray-100">Web
+                                    Development</a></li>
+                            <li><a href="Services/dataanalytics.html" class="block px-4 py-2 hover:bg-gray-100">Data
+                                    Analytics</a></li>
+                            <li><a href="Services/seo.html" class="block px-4 py-2 hover:bg-gray-100">SEO</a></li>
+                            <li><a href="Services/cloudservices.html" class="block px-4 py-2 hover:bg-gray-100">Cloud
+                                    Services</a></li>
+                            <li><a href="Services/itconsulting.html" class="block px-4 py-2 hover:bg-gray-100">IT
+                                    Consulting</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="dropdown relative group">
+                        <button class="hover:text-primary-red flex items-center cursor-pointer">
+                            Courses <i class="fas fa-angle-down ml-1 text-sm"></i>
+                        </button>
+                        <ul
+                            class="dropdown-menu absolute left-0 bg-white shadow-md rounded mt-2 w-56 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition">
+                            <li><a href="Course/advancejava.html" class="block px-4 py-2 hover:bg-gray-100">
+                                    Java Developer</a></li>
+                            <li><a href="Course/datascience.html" class="block px-4 py-2 hover:bg-gray-100">Data
+                                    Science Developer</a></li>
+                            <li><a href="Course/android.html" class="block px-4 py-2 hover:bg-gray-100">Android
+                                    Developer</a></li>
+                            <li><a href="Course/fullstack.html" class="block px-4 py-2 hover:bg-gray-100">Full Stack
+                                    Developer</a>
+                            </li>
+                            <li><a href="Course/python.html" class="block px-4 py-2 hover:bg-gray-100">Python
+                                    Developer</a></li>
+                            <li><a href="Course/frontend.html" class="block px-4 py-2 hover:bg-gray-100">UI
+                                    Developer</a></li>
+                            <li><a href="Course/softwaretesting.html" class="block px-4 py-2 hover:bg-gray-100">Software
+                                    Testing</a></li>
+                            <li><a href="Course/OpenAI.html" class="block px-4 py-2 hover:bg-gray-100">OpenAI
+                                    Developer</a></li>
+                        </ul>
+                    </li>
+
+                    <li><a href="career.html" class="hover:text-primary-red">Career</a></li>
+                    <li><a href="contact.html" class="hover:text-primary-red">Contact</a></li>
+                </ul>
+
+                <a href="contact.html"
+                    class="quote-btn bg-primary-red text-white px-5 py-2 rounded font-bold whitespace-nowrap">
+                    Get A Quote
+                </a>
+            </div>
+
+
+
+            <!-- =======================
+MOBILE MENU BUTTON (Right Side)
+=========================== -->
+            <div class="mobile-menu-right lg:hidden">
+                <button id="menu-toggle" class="mobile-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+
+            <!-- =======================
+MOBILE MENU PANEL
+=========================== -->
+            <div id="mobile-menu-panel" class="fixed top-0 left-0 h-full w-64 bg-white shadow-2xl transform -translate-x-full
+           transition-transform duration-300 ease-in-out z-50 lg:hidden">
+
+                <!-- Header with Logo + Close -->
+                <div class="mobile-header flex items-center justify-between p-4 border-b">
+                    <a href="index.html" class="logo flex items-center">
+                        <img src="./Images/logo.png" alt="GSS Logo" class="logo-img">
+                    </a>
+
+                    <button id="close-menu" class="text-gray-800 text-2xl hover:text-red-600 focus:outline-none">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+
+                <!-- MOBILE LINKS WRAPPER -->
+                <div class="p-4 flex flex-col font-semibold space-y-4 text-left overflow-y-auto"
+                    style="height: calc(100% - 8rem);">
+
+                    <a href="index.html" class="block hover:text-red-600">Home</a>
+                    <a href="about.html" class="block hover:text-red-600">About</a>
+
+                    <!-- Services Dropdown -->
+                    <div>
+                        <button
+                            class="mobile-dropdown-toggle flex justify-between items-center w-full py-2 hover:text-red-600">
+                            Services
+                            <i class="fas fa-angle-down text-sm transition-transform duration-300"></i>
+                        </button>
+
+                        <ul class="mobile-dropdown hidden pl-4 space-y-2 text-gray-600 text-sm border-l ml-2">
+                            <li><a href="Services/mobileapp.html">Mobile App Development</a></li>
+                            <li><a href="Services/webdevelopment.html">Web Development</a></li>
+                            <li><a href="Services/dataanalytics.html">Data Analytics</a></li>
+                            <li><a href="Services/seo.html">SEO</a></li>
+                            <li><a href="Services/cloudservices.html">Cloud Services</a></li>
+                            <li><a href="Services/itconsulting.html">IT Consulting</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Courses Dropdown -->
+                    <div>
+                        <button
+                            class="mobile-dropdown-toggle flex justify-between items-center w-full py-2 hover:text-red-600">
+                            Courses
+                            <i class="fas fa-angle-down text-sm transition-transform duration-300"></i>
+                        </button>
+
+                        <ul class="mobile-dropdown hidden pl-4 space-y-2 text-gray-600 text-sm border-l ml-2">
+                            <li><a href="Course/advancejava.html">Java Developer</a></li>
+                            <li><a href="Course/datascience.html">Data Science Developer</a></li>
+                            <li><a href="Course/android.html">Android Developer</a></li>
+                            <li><a href="Course/fullstack.html">Full Stack Developer</a></li>
+                            <li><a href="Course/python.html">Python Developer</a></li>
+                            <li><a href="Course/frontend.html">UI Developer</a></li>
+                            <li><a href="Course/softwaretesting.html">Software Testing</a></li>
+                            <li><a href="Course/OpenAI.html">OpenAI Developer</a></li>
+                        </ul>
+                    </div>
+                    <a href="career.html" class="block hover:text-red-600">Career</a>
+                    <a href="contact.html" class="block hover:text-red-600">Contact</a>
+                </div>
+
+                <!-- BOTTOM CTA -->
+                <div class="p-4 absolute bottom-0 w-full bg-red-600">
+                    <a href="contact.html" class="quote-btn text-white text-center block w-full py-2 font-semibold">
+                        Get A Quote
+                    </a>
+                </div>
+            </div>
+    </nav>
+    <main>
+
+        <div class="thankyou-wrapper" onclick="launchConfetti(event)">
+            <div class="thankyou-card">
+
+                <!-- Image (optional: replace with your own image) -->
+                <img src="./Images/logo.png" alt="Thank You" class="thankyou-img" onerror="this.style.display='none'">
+
+                <h1 class="text-3xl md:text-4xl font-extrabold text-gray-800 mb-3 cursor-pointer">
+                    🎉 Thank You!
+                </h1>
+
+                <p class="text-gray-600 text-base md:text-lg mb-6 leading-relaxed">
+                    Your message has been sent successfully.
+                    Our team will contact you shortly.
+                </p>
+
+                <div class="space-y-3">
+                    <a href="index.html" class="back-btn">Go to Home</a>
+                </div>
+
+            </div>
+        </div>
+        </main>
+
+
+        <!-- ===============================
+     CONFETTI SCRIPT (PHATAKA)
+=============================== -->
+        <script>
+            function launchConfetti(e) {
+                for (let i = 0; i < 30; i++) {
+                    const confetti = document.createElement("div");
+                    confetti.className = "confetti";
+
+                    const colors = ["#e90d3d", "#16a34a", "#2563eb", "#f59e0b", "#9333ea"];
+                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+
+                    confetti.style.left = e.clientX + "px";
+                    confetti.style.top = e.clientY + "px";
+
+                    confetti.style.setProperty("--x", (Math.random() * 400 - 200) + "px");
+                    confetti.style.setProperty("--y", (Math.random() * 400 - 200) + "px");
+
+                    document.body.appendChild(confetti);
+
+                    setTimeout(() => confetti.remove(), 1200);
+                }
+            }
+        </script>
+
+        <!--Navbar Javascript-->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            const menuPanel = document.getElementById('mobile-menu-panel');
+            const menuToggle = document.getElementById('menu-toggle');
+            const closeMenu = document.getElementById('close-menu');
+            const body = document.body;
+
+            const OPEN_CLASS = 'translate-x-0';
+            const CLOSED_CLASS = '-translate-x-full';
+            const OVERFLOW_CLASS = 'menu-open-body';
+
+            function toggleMenu(isOpen) {
+                if (isOpen) {
+                    menuPanel.style.transform = "translateX(0)";
+                    body.classList.add(OVERFLOW_CLASS);
+                } else {
+                    menuPanel.style.transform = "translateX(-100%)";
+                    body.classList.remove(OVERFLOW_CLASS);
+                }
+            }
+
+            menuToggle.addEventListener('click', () => toggleMenu(true));
+            closeMenu.addEventListener('click', () => toggleMenu(false));
+
+            /* Dropdown Toggles */
+            document.querySelectorAll('.mobile-dropdown-toggle').forEach(toggle => {
+                toggle.addEventListener('click', () => {
+                    const content = toggle.parentElement.querySelector('.mobile-dropdown');
+                    const icon = toggle.querySelector('i');
+
+                    content.style.display = content.style.display === 'flex' ? 'none' : 'flex';
+                    icon.style.transform = content.style.display === 'flex' ? 'rotate(180deg)' : 'rotate(0deg)';
+                });
+            });
+
+        });
+    </script>
+
+</body>
+
+</html>

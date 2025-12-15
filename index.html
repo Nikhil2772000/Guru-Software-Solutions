@@ -1911,6 +1911,9 @@ MOBILE MENU PANEL
             <p>&copy; <span id="current-year"></span> Guru Software Solutions. All rights reserved.</p>
         </div>
 
+
+
+
         <script>
             // Automatically set the copyright year
             document.addEventListener('DOMContentLoaded', () => {
@@ -2032,34 +2035,24 @@ MOBILE MENU PANEL
     document.addEventListener("DOMContentLoaded", () => {
         const form = document.getElementById("contactForm");
 
-        /* ---------------------------------------------------
-           FAST & CLEAN TOAST
-        ----------------------------------------------------- */
         function showToast(message, type = "success") {
             const toast = document.createElement("div");
             toast.innerText = message;
-
-            toast.style.position = "fixed";
-            toast.style.top = "20px";
-            toast.style.right = "20px";
-            toast.style.zIndex = "999999";
-            toast.style.background = type === "error" ? "#dc2626" : "#16a34a";
-            toast.style.color = "#fff";
-            toast.style.padding = "12px 20px";
-            toast.style.borderRadius = "8px";
-            toast.style.boxShadow = "0 4px 12px rgba(0,0,0,0.25)";
-            toast.style.opacity = "1";
-            toast.style.transition = "opacity 0.3s ease";
-
+            toast.style.cssText = `
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 999999;
+            background: ${type === "error" ? "#dc2626" : "#16a34a"};
+            color: #fff;
+            padding: 12px 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+        `;
             document.body.appendChild(toast);
-
-            setTimeout(() => { toast.style.opacity = "0"; }, 1200);
             setTimeout(() => toast.remove(), 1500);
         }
 
-        /* ---------------------------------------------------
-           FIELD VALIDATION
-        ----------------------------------------------------- */
         function validateField(input) {
             const group = input.closest(".form-group");
             if (!group) return true;
@@ -2067,63 +2060,48 @@ MOBILE MENU PANEL
             const requiredErr = group.querySelector(".required-error");
             const formatErr = group.querySelector(".format-error");
 
-            // Reset
-            input.style.borderColor = "#e2e8f0";
             if (requiredErr) requiredErr.style.display = "none";
             if (formatErr) formatErr.style.display = "none";
+            input.style.borderColor = "#e2e8f0";
 
-            // Required validation
             if (input.required && input.value.trim() === "") {
                 if (requiredErr) requiredErr.style.display = "block";
                 input.style.borderColor = "red";
                 return false;
             }
 
-            // Format validation
-            if (input.value.trim() !== "") {
-                let invalid = false;
+            if (input.id === "number" && !/^[6-9]\d{9}$/.test(input.value)) {
+                if (formatErr) formatErr.style.display = "block";
+                input.style.borderColor = "red";
+                return false;
+            }
 
-                if (input.id === "number" && !/^[6-9]\d{9}$/.test(input.value.trim())) {
-                    invalid = true;
-                }
-
-                if (
-                    input.id === "email" &&
-                    !/^[\w.-]+@([\w-]+\.)+[\w-]{2,4}$/.test(input.value.trim())
-                ) {
-                    invalid = true;
-                }
-
-                if (invalid) {
-                    if (formatErr) formatErr.style.display = "block";
-                    input.style.borderColor = "red";
-                    return false;
-                }
+            if (
+                input.id === "email" &&
+                !/^[\w.-]+@([\w-]+\.)+[\w-]{2,4}$/.test(input.value)
+            ) {
+                if (formatErr) formatErr.style.display = "block";
+                input.style.borderColor = "red";
+                return false;
             }
 
             return true;
         }
 
-        /* ---------------------------------------------------
-           VALIDATE ON BLUR
-        ----------------------------------------------------- */
-        form.querySelectorAll("input, textarea").forEach(input => {
-            input.addEventListener("blur", () => validateField(input));
+        form.querySelectorAll("input, textarea").forEach(i => {
+            i.addEventListener("blur", () => validateField(i));
         });
 
-        /* ---------------------------------------------------
-           SUBMIT FORM
-        ----------------------------------------------------- */
         form.addEventListener("submit", async (e) => {
             e.preventDefault();
 
-            let isValid = true;
-            form.querySelectorAll("input[required], textarea[required]").forEach(input => {
-                if (!validateField(input)) isValid = false;
+            let valid = true;
+            form.querySelectorAll("[required]").forEach(i => {
+                if (!validateField(i)) valid = false;
             });
 
-            if (!isValid) {
-                showToast("Please fill all required fields correctly", "error");
+            if (!valid) {
+                showToast("Please fill all fields correctly", "error");
                 return;
             }
 
@@ -2142,26 +2120,23 @@ MOBILE MENU PANEL
                     body: JSON.stringify(data)
                 });
 
-                const result = await response.json();
-
                 if (response.ok) {
-                    showToast("SUCCESS");
+                    showToast("Message Sent Successfully");
 
-                    form.reset();
-                    form.querySelectorAll("input, textarea").forEach(i => {
-                        i.style.borderColor = "#e2e8f0";
-                    });
+                    // ✅ REDIRECT TO THANK YOU PAGE
+                    setTimeout(() => {
+                        window.location.href = "thankyou.html";
+                    }, 800);
                 } else {
-                    showToast(result.message || "ERROR", "error");
+                    showToast("Something went wrong", "error");
                 }
-
             } catch (err) {
-                console.error(err);
-                showToast("Network error, please try again", "error");
+                showToast("Server error", "error");
             }
         });
     });
 </script>
+
 
 <!-- Faq Questions-->
 <script>
