@@ -3,8 +3,12 @@
 
 <head>
     <meta charset="UTF-8">
-    <title>Thank You - Guru Software Solution</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Favicon -->
+    <link rel="icon" href="./Images/logo2.png" sizes="128x128" type="image/png">
+
+    <title>Thank You - Guru Software Solutions</title>
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -28,13 +32,13 @@
         }
     </script>
 
-     <!-- Load Font Awesome for icons -->
+    <!-- Load Font Awesome for icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <!-- Load Inter font -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
 
     <style>
-         :root {
+        :root {
             --primary-red: #e90d3d;
             --primary-red-dark: #3f0815;
             --light-red: #ffb6c1;
@@ -539,35 +543,35 @@ MOBILE MENU PANEL
 
             </div>
         </div>
-        </main>
+    </main>
 
 
-        <!-- ===============================
+    <!-- ===============================
      CONFETTI SCRIPT (PHATAKA)
 =============================== -->
-        <script>
-            function launchConfetti(e) {
-                for (let i = 0; i < 30; i++) {
-                    const confetti = document.createElement("div");
-                    confetti.className = "confetti";
+    <script>
+        function launchConfetti(e) {
+            for (let i = 0; i < 30; i++) {
+                const confetti = document.createElement("div");
+                confetti.className = "confetti";
 
-                    const colors = ["#e90d3d", "#16a34a", "#2563eb", "#f59e0b", "#9333ea"];
-                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                const colors = ["#e90d3d", "#16a34a", "#2563eb", "#f59e0b", "#9333ea"];
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
 
-                    confetti.style.left = e.clientX + "px";
-                    confetti.style.top = e.clientY + "px";
+                confetti.style.left = e.clientX + "px";
+                confetti.style.top = e.clientY + "px";
 
-                    confetti.style.setProperty("--x", (Math.random() * 400 - 200) + "px");
-                    confetti.style.setProperty("--y", (Math.random() * 400 - 200) + "px");
+                confetti.style.setProperty("--x", (Math.random() * 400 - 200) + "px");
+                confetti.style.setProperty("--y", (Math.random() * 400 - 200) + "px");
 
-                    document.body.appendChild(confetti);
+                document.body.appendChild(confetti);
 
-                    setTimeout(() => confetti.remove(), 1200);
-                }
+                setTimeout(() => confetti.remove(), 1200);
             }
-        </script>
+        }
+    </script>
 
-        <!--Navbar Javascript-->
+    <!--Navbar Javascript-->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
 
