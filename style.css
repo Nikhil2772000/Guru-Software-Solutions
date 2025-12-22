@@ -227,37 +227,32 @@ h3 {
     }
 }
 
-/* 1. Global Box Sizing */
+/* Ensure consistent sizing across all elements */
 #cookie-banner,
 #cookie-banner * {
     box-sizing: border-box;
-    margin: 0;
-    padding: 0;
 }
 
-/* 2. Floating Container with Animation */
+/* Floating Container */
 .cookie-container {
     position: fixed;
     bottom: 30px;
     left: 50%;
     transform: translateX(-50%);
     width: 95%;
-    max-width: 480px;
-    background-color: #0af0e4;
-    /* Reverted to white for image match */
-    padding: 25px;
+    /* Better fit for small mobile */
+    max-width: 500px;
+    background-color: #07f1f1;
+    padding: 30px;
     border-radius: 12px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
-    z-index: 10000;
-    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-
-    /* Animation Properties */
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+    z-index: 9999;
     display: none;
-    /* Controlled by JS */
-    animation: slideInUp 0.5s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+    /* Controlled by JavaScript */
+    font-family: sans-serif;
 }
 
-/* 3. Header & Icon */
+/* Header & Icon Alignment */
 .cookie-header {
     display: flex;
     align-items: center;
@@ -266,49 +261,48 @@ h3 {
 }
 
 .cookie-img {
-    width: 26px;
-    height: 26px;
+    width: 28px;
+    height: 28px;
 }
 
 .cookie-header h2 {
-    font-size: 1.4rem;
+    font-size: 1.5rem;
     color: #4a76f1;
-    font-weight: 700;
+    margin: 0;
+    font-weight: 600;
 }
 
-/* 4. Text Content */
+/* Text Content */
 .cookie-content p {
-    font-size: 0.95rem;
-    color: #555;
-    line-height: 1.6;
+    font-size: 1rem;
+    color: #444;
+    line-height: 1.5;
     margin-bottom: 25px;
 }
 
 .cookie-content a {
-    color: #4a76f1;
+    color: #5d6dbe;
     text-decoration: none;
-    font-weight: 600;
+    font-weight: 500;
 }
 
-.cookie-content a:hover {
-    text-decoration: underline;
-}
-
-/* 5. Button Logic */
+/* Button Box Logic */
 .cookie-buttons {
     display: flex;
-    gap: 15px;
+    gap: 20px;
+    width: 100%;
 }
 
 .btn {
     flex: 1;
-    padding: 12px 20px;
+    /* Makes both buttons equal width */
+    padding: 14px;
     border-radius: 8px;
     font-size: 1rem;
     font-weight: 600;
     cursor: pointer;
-    transition: all 0.3s ease;
-    text-align: center;
+    transition: all 0.2s ease-in-out;
+    outline: none;
 }
 
 /* Accept Box: Solid Blue */
@@ -318,56 +312,45 @@ h3 {
     border: 2px solid #4a76f1;
 }
 
-/* Decline Box: White Background, Blue Border */
+/* Decline Box: Transparent/White with Blue Border */
 .decline {
     background-color: #ffffff;
     color: #4a76f1;
-    border: 2px solid #4a76f1;
+    border: 2px solid #ccd5f0;
+    /* Softer border like the image */
 }
 
 /* Hover Effects */
 .btn:hover {
-    transform: translateY(-2px);
-    opacity: 0.9;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(74, 118, 241, 0.2);
+}
+
+.accept:hover {
+    background-color: #3a65d8;
 }
 
 .decline:hover {
-    background-color: #f0f4ff;
+    background-color: #f8faff;
+    border-color: #4a76f1;
 }
 
-/* 6. Keyframes for Animation */
-@keyframes slideInUp {
-    from {
-        opacity: 0;
-        transform: translate(-50%, 50px);
-        /* Start lower and invisible */
-    }
-
-    to {
-        opacity: 1;
-        transform: translate(-50%, 0);
-        /* End at natural position */
-    }
-}
-
-/* 7. Responsive Rules */
+/* --- Mobile Responsive Rules --- */
 @media (max-width: 480px) {
     .cookie-container {
-        bottom: 0;
-        width: 100%;
-        border-radius: 20px 20px 0 0;
-        /* Sticky bottom look for mobile */
+        bottom: 15px;
         padding: 20px;
     }
 
     .cookie-buttons {
         flex-direction: column;
-        /* Stack buttons */
-        gap: 10px;
+        /* Stacks Accept on top of Decline */
+        gap: 12px;
     }
 
     .btn {
         width: 100%;
+        /* Full width buttons on mobile */
     }
 }
 
