@@ -227,6 +227,150 @@ h3 {
     }
 }
 
+/* 1. Global Box Sizing */
+#cookie-banner,
+#cookie-banner * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* 2. Floating Container with Animation */
+.cookie-container {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 95%;
+    max-width: 480px;
+    background-color: #0af0e4;
+    /* Reverted to white for image match */
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    z-index: 10000;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+
+    /* Animation Properties */
+    display: none;
+    /* Controlled by JS */
+    animation: slideInUp 0.5s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+/* 3. Header & Icon */
+.cookie-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.cookie-img {
+    width: 26px;
+    height: 26px;
+}
+
+.cookie-header h2 {
+    font-size: 1.4rem;
+    color: #4a76f1;
+    font-weight: 700;
+}
+
+/* 4. Text Content */
+.cookie-content p {
+    font-size: 0.95rem;
+    color: #555;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.cookie-content a {
+    color: #4a76f1;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.cookie-content a:hover {
+    text-decoration: underline;
+}
+
+/* 5. Button Logic */
+.cookie-buttons {
+    display: flex;
+    gap: 15px;
+}
+
+.btn {
+    flex: 1;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+/* Accept Box: Solid Blue */
+.accept {
+    background-color: #4a76f1;
+    color: #ffffff;
+    border: 2px solid #4a76f1;
+}
+
+/* Decline Box: White Background, Blue Border */
+.decline {
+    background-color: #ffffff;
+    color: #4a76f1;
+    border: 2px solid #4a76f1;
+}
+
+/* Hover Effects */
+.btn:hover {
+    transform: translateY(-2px);
+    opacity: 0.9;
+}
+
+.decline:hover {
+    background-color: #f0f4ff;
+}
+
+/* 6. Keyframes for Animation */
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translate(-50%, 50px);
+        /* Start lower and invisible */
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+        /* End at natural position */
+    }
+}
+
+/* 7. Responsive Rules */
+@media (max-width: 480px) {
+    .cookie-container {
+        bottom: 0;
+        width: 100%;
+        border-radius: 20px 20px 0 0;
+        /* Sticky bottom look for mobile */
+        padding: 20px;
+    }
+
+    .cookie-buttons {
+        flex-direction: column;
+        /* Stack buttons */
+        gap: 10px;
+    }
+
+    .btn {
+        width: 100%;
+    }
+}
+
 /* ========================================
    LOGO
 ========================================= */

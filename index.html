@@ -942,29 +942,73 @@ MOBILE MENU PANEL
         document.getElementById('marqueeText').textContent = marqueeMessage;
     </script>
 
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const banner = document.getElementById("cookie-banner");
+            const acceptBtn = document.getElementById("accept-cookies");
+            const declineBtn = document.getElementById("decline-cookies");
+
+            // 1. Show the banner only if the user hasn't clicked yet
+            if (!localStorage.getItem("cookieStatus")) {
+                banner.style.display = "block";
+            }
+
+            // 2. Accept Button logic
+            acceptBtn.addEventListener("click", function () {
+                localStorage.setItem("cookieStatus", "accepted");
+                banner.style.display = "none";
+                console.log("Cookies Accepted");
+            });
+
+            // 3. Decline Button logic
+            declineBtn.addEventListener("click", function () {
+                localStorage.setItem("cookieStatus", "declined");
+                banner.style.display = "none";
+                console.log("Cookies Declined");
+            });
+        });
+    </script>
+
 
     </main>
 
 
 
-    <!--Home Section-->
     <section class="hero">
         <div class="container hero-content-flex">
-
             <div class="hero-text">
                 <h3><b>Web & App Development</b></h3>
-                <h1 style="color: white;">Build Smarter Digital Experiences With<br>Our <span
-                        class="innovative-solution">Innovative
-                        Solutions</span></h1>
-                <p>Empowering businesses with smart design, scalable development,<br>and future-ready technologies.</p>
+                <h1 style="color: white;">
+                    Build Smarter Digital Experiences With<br>
+                    Our <span class="innovative-solution">Innovative Solutions</span>
+                </h1>
+                <p>
+                    Empowering businesses with smart design, scalable development,<br>
+                    and future-ready technologies.
+                </p>
             </div>
 
             <div class="hero-image">
                 <img src="./Images/slider-2nd.png" alt="Technology Icons">
             </div>
-
         </div>
     </section>
+
+    <div id="cookie-banner" class="cookie-container">
+        <div class="cookie-content">
+            <div class="cookie-header">
+                <img src="https://cdn-icons-png.flaticon.com/512/548/548427.png" alt="Cookie Icon" class="cookie-img">
+                <h2>Cookies Consent</h2>
+            </div>
+            <p>This website use cookies to help you have a superior and more admissible browsing experience on the
+                website. <a href="#">Read more</a></p>
+            <div class="cookie-buttons">
+                <button id="accept-cookies" class="btn accept">Accept</button>
+                <button id="decline-cookies" class="btn decline">Decline</button>
+            </div>
+        </div>
+    </div>
+
 
     <!-- CTA Overlap Bar (Schedule Meeting, Phone, Quote) -->
     <section class="cta-bar">
